@@ -32,10 +32,7 @@
         <div class="pagina-produto">
             <div class="galeria">
                 <div class="foto-produto" id="foto"><img src="${Loja.img(p.img)}" alt="${escapar(c.singular + ' ' + p.nome)}" width="640" height="640"></div>
-                <div class="miniaturas" role="group" aria-label="Fotos">
-                    <button type="button" data-foto="peca" aria-pressed="true" aria-label="Foto da peça"><img src="${Loja.img(p.img)}" alt=""></button>
-                    <button type="button" data-foto="look" aria-pressed="false" aria-label="Foto com modelo"><img src="imagens/editorial/${Loja.FOTO_LOOK[p.categoria]}.webp" alt=""></button>
-                </div>
+                <p class="ajuda dica-zoom">Passe o mouse sobre a foto para ver os detalhes</p>
             </div>
             <div class="detalhe">
                 <span class="sobretitulo">${c.singular} · Coleção ${escapar(col.nome)}</span>
@@ -109,7 +106,14 @@
         <dialog class="janela-guia" id="guia" aria-labelledby="tituloGuia">
             <div class="janela-guia-topo"><h2 id="tituloGuia">Descubra seu tamanho</h2><button type="button" class="botao-icone" id="fecharGuia" aria-label="Fechar">${icone('fechar')}</button></div>
             ${Loja.guiaTamanhosHtml()}
-        </dialog>` : ''}`;
+        </dialog>` : ''}
+        <div class="barra-compra" id="barraCompra" aria-hidden="true">
+            <div class="envolve">
+                <img src="${Loja.img(p.img)}" alt="">
+                <div><strong>${escapar(p.nome)}</strong><span id="barraPreco"></span></div>
+                <button type="button" class="botao botao-escuro" id="barraAdicionar" tabindex="-1" ${p.estoque <= 0 ? 'disabled' : ''}>${icone('sacola')} ${p.estoque <= 0 ? 'Esgotado' : 'Adicionar à sacola'}</button>
+            </div>
+        </div>`;
 
         desenharPrecos(p);
         $('menos').addEventListener('click', () => { qtd--; desenhar(); });
@@ -160,6 +164,20 @@
                 document.querySelector('.previa-gravacao').className = `previa-gravacao fonte-${gravacao.fonte}`;
             }));
         }
+        // barra fixa: aparece quando o botão principal sai da tela
+        const barra = $('barraCompra');
+        $('barraAdicionar').addEventListener('click', () => $('adicionar').click());
+        if ('IntersectionObserver' in window) {
+            if (window._obsBarra) window._obsBarra.disconnect();
+            window._obsBarra = new IntersectionObserver(([e]) => {
+                const mostrar = !e.isIntersecting && e.boundingClientRect.top < 0;
+                barra.classList.toggle('visivel', mostrar);
+                document.body.classList.toggle('com-barra', mostrar);
+                barra.setAttribute('aria-hidden', !mostrar);
+                $('barraAdicionar').tabIndex = mostrar ? 0 : -1;
+            });
+            window._obsBarra.observe($('adicionar'));
+        }
         if (location.hash === '#tamanho' && $('tamanho')) setTimeout(() => $('tamanho').scrollIntoView({ block: 'center' }), 100);
         const cep = $('cep');
         cep.value = localStorage.getItem('eclat_cep') || '';
@@ -171,18 +189,8 @@
             localStorage.setItem('eclat_cep', cep.value);
             $('resultadoFrete').innerHTML = `<li><span>Entrega para ${r.regiao}</span></li>` + r.opcoes.map(o => `<li><span>${o.nome} · até ${o.dias} dias úteis</span><strong>${o.preco ? real(o.preco) : 'Grátis'}</strong></li>`).join('');
         });
-        // galeria: foto da peça ou com modelo
-        const foto = $('foto'), im = foto.querySelector('img');
-        document.querySelectorAll('[data-foto]').forEach(b => b.addEventListener('click', () => {
-            const look = b.dataset.foto === 'look';
-            document.querySelectorAll('[data-foto]').forEach(x => x.setAttribute('aria-pressed', x === b));
-            im.src = look ? `imagens/editorial/${Loja.FOTO_LOOK[p.categoria]}.webp` : Loja.img(p.img);
-            foto.classList.toggle('editorial-foto', look);
-            foto.classList.remove('zoom');
-        }));
         // zoom acompanhando o mouse (só na foto da peça)
         foto.addEventListener('mousemove', (e) => {
-            if (foto.classList.contains('editorial-foto')) return;
             const r = foto.getBoundingClientRect();
             im.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
             foto.classList.add('zoom');
@@ -206,6 +214,7 @@
     }
     function desenharPrecos(p) {
         const preco = p.preco + (gravacao.ativa ? Loja.PRECO_GRAVACAO : 0);
+        if ($('barraPreco')) $('barraPreco').textContent = `${real(preco)} · ${Loja.parcelas(preco)}`;
         $('precos').innerHTML = `
             <p class="preco-grande">${real(preco)}</p>
             ${gravacao.ativa ? `<p class="parcelas">Joia ${real(p.preco)} + gravação ${real(Loja.PRECO_GRAVACAO)}</p>` : ''}
