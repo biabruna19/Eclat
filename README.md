@@ -16,7 +16,7 @@ A loja funciona do começo ao fim: dá para escolher as joias, montar a sacola, 
 
 ## Visual
 
-O layout segue o estilo das joalherias de luxo: logo no centro, menu em letras pequenas com um menu grande que mostra as coleções, muito espaço vazio, botões retos e traços finos em dourado. As fotos dos produtos foram padronizadas (todas as joias centralizadas e do mesmo tamanho), e ao passar o mouse aparece uma segunda foto com a joia em uso.
+O layout segue o estilo das joalherias de luxo: logo no centro, menu em letras pequenas com um menu grande que mostra as coleções, muito espaço vazio, botões retos e traços finos em dourado. As fotos dos produtos foram padronizadas (todas as joias centralizadas e do mesmo tamanho). Cada cartão tem visualização rápida, e a página do produto mostra uma barra de compra fixa ao rolar.
 
 ## O que dá para fazer
 
@@ -24,7 +24,8 @@ O layout segue o estilo das joalherias de luxo: logo no centro, menu em letras p
 - Navegar pelas coleções, filtrar por ouro ou prata, ordenar por preço e esconder o que está esgotado.
 - Montar um conjunto (colar, brinco e anel da mesma linha) com 10% de desconto na página inicial.
 - Buscar joias pelo nome, material ou pedra. A busca funciona com ou sem acento.
-- Ver cada joia na sua página, com galeria (a peça e a foto com modelo), zoom, parcelamento, preço no Pix, aviso de "últimas unidades" e cálculo de frete pelo CEP.
+- Ver qualquer joia numa visualização rápida, sem sair da lista.
+- Ver cada joia na sua página, com zoom na foto, parcelamento, preço no Pix, aviso de "últimas unidades" e cálculo de frete pelo CEP.
 - Escolher o tamanho do anel (aro 12 a 24), com um guia e uma calculadora: você mede um anel que já tem e o site diz o seu aro.
 - Personalizar anéis e braceletes com gravação de até 12 caracteres, em letra clássica ou cursiva, vendo a prévia antes de comprar.
 - Salvar favoritos e montar a sacola. A sacola lateral abre a cada joia adicionada e mostra quanto falta para o frete grátis.
@@ -104,6 +105,8 @@ imagens/             fotos em WebP
 
 **Beatriz Oliveira**<br>
 [GitHub](https://github.com/biabruna19) · [LinkedIn](https://www.linkedin.com/in/beatriz-oliveira-759867294/) · [E-mail](mailto:biabruna.1901@gmail.com)
+
+Algumas fotos de ambientação vêm do [Pexels](https://www.pexels.com/license/), de uso livre: [joias sobre seda](https://www.pexels.com/photo/8105116/), [colares sobre tecido](https://www.pexels.com/photo/6624862/), [argolas e pérolas](https://www.pexels.com/photo/9649265/), [retrato com brincos dourados](https://www.pexels.com/photo/7615245/), [joalheiro](https://www.pexels.com/photo/6263143/), [ateliê](https://www.pexels.com/photo/4354620/) e [consultoria](https://www.pexels.com/photo/7167029/).
 
 ---
 
