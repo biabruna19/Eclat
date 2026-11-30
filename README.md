@@ -106,6 +106,8 @@ imagens/             fotos em WebP
 **Beatriz Oliveira**<br>
 [GitHub](https://github.com/biabruna19) · [LinkedIn](https://www.linkedin.com/in/beatriz-oliveira-759867294/) · [E-mail](mailto:biabruna.1901@gmail.com)
 
+Algumas fotos de ambientação vêm do [Pexels](https://www.pexels.com/license/), de uso livre: [joias sobre seda](https://www.pexels.com/photo/8105116/), [colares sobre tecido](https://www.pexels.com/photo/6624862/), [argolas e pérolas](https://www.pexels.com/photo/9649265/), [retrato com brincos dourados](https://www.pexels.com/photo/7615245/), [joalheiro](https://www.pexels.com/photo/6263143/), [ateliê](https://www.pexels.com/photo/4354620/) e [consultoria](https://www.pexels.com/photo/7167029/).
+
 ---
 
 A Éclat Joias é uma marca fictícia, criada para este projeto de portfólio.
