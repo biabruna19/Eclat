@@ -436,8 +436,9 @@ strong, b { font-weight: 500; }
 
 /* ---------- Entrar e conta ---------- */
 .entrar { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - var(--topo)); border-bottom: 1px solid var(--linha); }
-.entrar-foto { position: relative; background: var(--areia) url('../imagens/editorial/retrato-brincos.webp') center / cover; }
-.entrar-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42, 22, 10, 0) 50%, rgba(42, 22, 10, .6)); }
+.entrar-foto { position: relative; background-color: var(--cafe); background-image: radial-gradient(circle at 30% 20%, rgba(184, 147, 90, .28), transparent 55%), radial-gradient(circle at 80% 90%, rgba(184, 147, 90, .18), transparent 50%); }
+.entrar-foto::before { content: ''; position: absolute; left: 50%; top: 42%; width: 200px; height: 128px; transform: translate(-50%, -50%); background: url('../imagens/logo.webp') center / contain no-repeat; filter: brightness(0) invert(1) sepia(.4); opacity: .9; }
+.entrar-foto::after { content: ''; position: absolute; inset: 28px; border: 1px solid rgba(241, 223, 196, .25); pointer-events: none; }
 .entrar-foto p { position: absolute; left: 48px; right: 48px; bottom: 48px; z-index: 1; color: var(--marfim); font-family: var(--serifa); font-style: italic; font-size: 34px; line-height: 1.25; }
 .entrar-form { display: grid; place-items: center; padding: 60px 24px; }
 .entrar-form > div { width: min(420px, 100%); }
@@ -835,3 +836,76 @@ strong, b { font-weight: 500; }
     .sobre-abertura { min-height: 460px; }
 }
 @media (prefers-reduced-motion: reduce) { .letreiro-trilho, .sobre-abertura > img { animation: none; } }
+
+/* ==========================================================================
+   Sem fotos repetidas: composições com as peças + atendimento flutuante
+   ========================================================================== */
+.frase-lisa::before { display: none; }
+.sobre-abertura-lisa { background: var(--cafe) radial-gradient(circle at 50% 0%, rgba(184, 147, 90, .25), transparent 60%); height: auto; min-height: 0; padding: 140px 24px 130px; }
+.sobre-abertura-lisa::after { display: none; }
+.sobre-abertura-lisa .ornamento { position: relative; z-index: 1; margin-bottom: 30px; }
+.presente-produto { background: var(--areia); color: var(--cafe); display: block; }
+.presente-produto::after { display: none; }
+.presente-foto { position: absolute; inset: 0 0 34%; display: grid; place-items: center; }
+.presente-foto img { width: 62%; height: auto; transition: transform 1s cubic-bezier(.2, .7, .2, 1); }
+.presente-produto:hover .presente-foto img { transform: scale(1.07); }
+.presente-produto h3 { color: var(--cafe); }
+.presente-produto .miuda { color: var(--ouro-texto); }
+.conjunto-pecas { position: relative; min-height: 620px; background: var(--marfim); }
+.conjunto-pecas img { position: absolute; width: 46%; height: auto; min-height: 0; object-fit: contain; filter: drop-shadow(0 18px 24px rgba(42, 22, 10, .08)); }
+.conjunto-pecas img:nth-child(1) { left: 6%; top: 8%; width: 58%; }
+.conjunto-pecas img:nth-child(2) { right: 6%; top: 40%; width: 34%; }
+.conjunto-pecas img:nth-child(3) { left: 14%; bottom: 6%; width: 38%; }
+.pecas-trio { position: relative; background: var(--areia); }
+.pecas-trio img { position: absolute; width: 48%; height: auto; object-fit: contain; }
+.pecas-trio img:nth-child(1) { left: 8%; top: 6%; width: 60%; }
+.pecas-trio img:nth-child(2) { right: 6%; top: 42%; width: 36%; }
+.pecas-trio img:nth-child(3) { left: 12%; bottom: 6%; width: 40%; }
+.servico-composicao { display: grid; place-items: center; align-content: center; gap: 26px; padding: 40px; }
+.servico-composicao > img { width: 62%; }
+.servico-composicao .previa-gravacao { width: 82%; }
+.aros-grafico { grid-template-columns: repeat(5, auto); justify-content: center; gap: 14px; }
+.aros-grafico span { width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--ouro); display: grid; place-items: center; font-family: var(--serifa); font-size: 22px; color: var(--ouro-texto); }
+.aros-grafico span.ativo { width: 92px; height: 92px; background: var(--cafe); border-color: var(--cafe); color: var(--marfim); font-size: 32px; }
+.contato-cartao { display: grid; justify-items: center; gap: 10px; padding: 46px 40px; background: var(--marfim-2); border: 1px solid var(--linha); text-align: center; }
+.contato-cartao .icone { width: 40px; height: 40px; color: var(--ouro-texto); stroke-width: 1; }
+.contato-cartao strong { font-family: var(--serifa); font-weight: 400; font-size: 26px; }
+.contato-cartao span { color: var(--cinza); font-size: 13px; }
+.busca-rotulo { color: var(--marrom); padding: 8px 4px; }
+/* botão flutuante */
+.atendimento-flutuante { position: fixed; right: 24px; bottom: 24px; z-index: 120; display: grid; justify-items: end; gap: 12px; transition: bottom .45s cubic-bezier(.2, .7, .2, 1); }
+body.com-barra .atendimento-flutuante { bottom: 108px; }
+.atendimento-botao { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px 0 18px; border-radius: 999px; background: var(--cafe); color: var(--marfim); font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; box-shadow: 0 14px 30px rgba(42, 22, 10, .25); transition: transform .3s, background .3s; }
+.atendimento-botao:hover { transform: translateY(-2px); background: var(--marrom); }
+.atendimento-botao .icone { width: 20px; height: 20px; color: var(--ouro); }
+.atendimento-flutuante.aberto .atendimento-botao { background: var(--marrom); }
+.atendimento-painel { width: min(360px, calc(100vw - 32px)); background: var(--marfim); border: 1px solid var(--linha); box-shadow: var(--sombra-2); animation: abrirJanela .3s cubic-bezier(.2, .7, .2, 1); }
+.atendimento-cabeca { display: flex; align-items: center; gap: 12px; padding: 18px 14px 18px 20px; background: var(--cafe); color: var(--marfim); }
+.atendimento-cabeca strong { display: block; font-family: var(--serifa); font-weight: 400; font-size: 19px; }
+.atendimento-cabeca small { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #d8c3a5; }
+.atendimento-cabeca small i { width: 7px; height: 7px; border-radius: 50%; background: #7fc48f; }
+.atendimento-cabeca div { flex: 1; }
+.atendimento-cabeca .botao-icone { color: var(--marfim); }
+.atendimento-avatar { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(241, 223, 196, .4); display: grid; place-items: center; color: var(--ouro); }
+.atendimento-ola { padding: 18px 20px 6px; font-family: var(--serifa); font-size: 20px; }
+.atendimento-opcoes { padding: 6px 12px 8px; }
+.atendimento-opcoes a { display: flex; align-items: center; gap: 12px; padding: 12px 8px; border-bottom: 1px solid var(--linha); font-size: 14px; transition: color .2s, padding .2s; }
+.atendimento-opcoes a:last-child { border-bottom: 0; }
+.atendimento-opcoes a:hover { color: var(--ouro-texto); padding-left: 12px; }
+.atendimento-opcoes a span { flex: 1; }
+.atendimento-opcoes .icone { width: 18px; height: 18px; color: var(--ouro-texto); }
+.atendimento-opcoes .icone:last-child { width: 14px; height: 14px; color: var(--cinza); }
+.atendimento-nota { padding: 0 20px 16px; font-size: 11.5px; }
+@media (max-width: 900px) { .busca-rotulo { display: none; } .conjunto-pecas { min-height: 380px; } }
+@media (max-width: 600px) {
+    .atendimento-flutuante { right: 14px; bottom: 14px; }
+    body.com-barra .atendimento-flutuante { bottom: 86px; }
+    .atendimento-botao { width: 52px; padding: 0; justify-content: center; }
+    .atendimento-botao span { display: none; }
+    .aros-grafico { gap: 8px; }
+    .aros-grafico span { width: 44px; height: 44px; font-size: 16px; }
+    .aros-grafico span.ativo { width: 64px; height: 64px; font-size: 24px; }
+    .presente-produto { aspect-ratio: 4 / 3; }
+    .presente-foto { inset: 0 0 42%; }
+    .presente-foto img { width: 40%; }
+}

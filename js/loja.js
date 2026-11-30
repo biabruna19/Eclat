@@ -59,6 +59,7 @@
         relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
         email: '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7"/>',
         olho: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+        conversa: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.7A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/>',
         copiar: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>',
         painel: '<rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/>',
         instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>',
@@ -343,7 +344,6 @@
     // ---------- Cartão de produto ----------
     // Fotos de clima (modelo usando joias) só aparecem em seções editoriais,
     // nunca no lugar da foto da peça, para não sugerir que é aquela joia.
-    const FOTO_LOOK = { aneis: 'maos-aneis', brincos: 'retrato-brincos', colares: 'retrato-colar', braceletes: 'retrato-maos', relogios: 'aneis-linho' };
     const MATERIAL_CURTO = { dourado: 'Ouro 18k', prata: 'Prata 925' };
     function cartao(p) {
         const fav = ehFavorito(p.id);
@@ -484,7 +484,7 @@
                 <div class="cab-esq">
                     <button type="button" class="icone-topo botao-menu" id="abrirMenu" aria-label="Abrir menu" aria-expanded="false" aria-controls="gavetaMenu">${icone('menu')}</button>
                     <button type="button" class="icone-topo" id="abrirBusca" aria-label="Buscar" aria-expanded="false" aria-controls="painelBusca">${icone('busca')}</button>
-                    <a class="atendimento miuda" href="${RAIZ}servicos.html#atendimento">${icone('usuario')} Atendimento</a>
+                    <button type="button" class="busca-rotulo miuda" data-abrir-busca>Buscar</button>
                 </div>
                 <a class="marca" href="${RAIZ}index.html"><img src="${RAIZ}imagens/logo.webp" alt="Éclat Joias" width="424" height="271"></a>
                 <div class="cab-dir">
@@ -504,6 +504,7 @@
                             <div><span class="miuda dourada">${l === 'dourado' ? 'Ouro 18k' : 'Prata 925'}</span><h4>${CAT[c][l].nome}</h4><p>${escapar(CAT[c][l].descricao)}</p><span class="link-sublinhado">Descobrir</span></div></a>`; }).join('')}
                     </div></div>
                 </div>`).join('')}
+                <div class="nav-item"><a href="${RAIZ}servicos.html">Serviços</a></div>
                 <div class="nav-item"><a href="${RAIZ}sobre.html">Nossa história</a></div>
             </nav>
             <div class="busca-painel" id="painelBusca" hidden>
@@ -527,6 +528,7 @@
                         <a href="${urlColecao(c, 'dourado')}">Coleção ${CAT[c].dourado.nome} · ouro</a>
                         <a href="${urlColecao(c, 'prata')}">Coleção ${CAT[c].prata.nome} · prata</a>
                     </details>`).join('')}
+                    <a href="${RAIZ}servicos.html">Serviços</a>
                     <a href="${RAIZ}sobre.html">Nossa história</a>
                     <a href="${RAIZ}favoritos.html">Favoritos</a>
                     <a href="${RAIZ}${conta[0]}">${usuarioAtual() || ehAdmin() ? conta[1] : 'Entrar ou criar conta'}</a>
@@ -553,6 +555,7 @@
             if (abrir) document.getElementById('buscaTopo').focus(); else botaoBusca.focus();
         };
         botaoBusca.addEventListener('click', () => alternarBusca(busca.hidden));
+        document.querySelectorAll('[data-abrir-busca]').forEach(b => b.addEventListener('click', () => alternarBusca(busca.hidden)));
         document.getElementById('fecharBusca').addEventListener('click', () => alternarBusca(false));
         busca.addEventListener('keydown', (e) => { if (e.key === 'Escape') alternarBusca(false); });
         // cabeçalho encolhe ao rolar
@@ -681,6 +684,44 @@
         itens.forEach(el => obs.observe(el));
     }
 
+    // ---------- Atendimento (botão flutuante) ----------
+    function montarAtendimento() {
+        if (document.body.classList.contains('admin')) return;
+        const caixa = document.createElement('div');
+        caixa.className = 'atendimento-flutuante';
+        caixa.innerHTML = `
+            <div class="atendimento-painel" id="painelAtendimento" role="dialog" aria-labelledby="tituloAtendimento" hidden>
+                <div class="atendimento-cabeca">
+                    <span class="atendimento-avatar">${icone('conversa')}</span>
+                    <div><strong id="tituloAtendimento">Atendimento Éclat</strong><small><i></i>Segunda a sábado, 9h às 18h</small></div>
+                    <button type="button" class="botao-icone" data-fechar-atendimento aria-label="Fechar">${icone('fechar')}</button>
+                </div>
+                <p class="atendimento-ola">Olá! Como podemos ajudar?</p>
+                <nav class="atendimento-opcoes">
+                    <a href="${RAIZ}servicos.html#tamanhos">${icone('joia')}<span>Descobrir o tamanho do anel</span>${icone('direita')}</a>
+                    <a href="${RAIZ}servicos.html#gravacao">${icone('editar')}<span>Gravação personalizada</span>${icone('direita')}</a>
+                    <a href="${RAIZ}servicos.html#presente">${icone('presente')}<span>Embalagem de presente</span>${icone('direita')}</a>
+                    <a href="${RAIZ}${usuarioAtual() ? 'conta.html#pedidos' : 'entrar.html?volta=conta.html'}">${icone('pacote')}<span>Acompanhar meu pedido</span>${icone('direita')}</a>
+                    <a href="mailto:contato@eclatjoias.com.br">${icone('email')}<span>Falar por e-mail</span>${icone('direita')}</a>
+                </nav>
+                <p class="ajuda atendimento-nota">Loja de demonstração: os contatos são fictícios.</p>
+            </div>
+            <button type="button" class="atendimento-botao" aria-expanded="false" aria-controls="painelAtendimento">${icone('conversa')}<span>Atendimento</span></button>`;
+        document.body.appendChild(caixa);
+        const botao = caixa.querySelector('.atendimento-botao');
+        const painel = caixa.querySelector('#painelAtendimento');
+        const alternar = (abrir) => {
+            painel.hidden = !abrir;
+            botao.setAttribute('aria-expanded', abrir);
+            caixa.classList.toggle('aberto', abrir);
+            if (abrir) painel.querySelector('a').focus(); else botao.focus();
+        };
+        botao.addEventListener('click', () => alternar(painel.hidden));
+        caixa.querySelector('[data-fechar-atendimento]').addEventListener('click', () => alternar(false));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !painel.hidden) alternar(false); });
+        document.addEventListener('click', (e) => { if (!painel.hidden && !caixa.contains(e.target)) { painel.hidden = true; botao.setAttribute('aria-expanded', 'false'); caixa.classList.remove('aberto'); } });
+    }
+
     window.Loja = {
         RAIZ, CAT, ORDEM, CUPONS, STATUS, ETAPAS, FRETE_GRATIS_ACIMA, DESCONTO_PIX, ADMIN, CLIENTE_DEMO,
         icone, real, parcelas, escapar, dataHora, dataCurta, img, urlColecao, seloStatus, mascaraCep,
@@ -690,12 +731,13 @@
         favoritos, ehFavorito, alternarFavorito,
         usuarios, usuarioAtual, sessao, ehAdmin, entrar, cadastrar, atualizarUsuario, sair,
         pedidos, salvarPedidos, criarPedido, mudarStatus, restaurarDemo,
-        aviso, cartao, abrirSacola, FOTO_LOOK, visualizacaoRapida, MATERIAL_CURTO, aoMudar: (fn) => ouvintes.push(fn),
+        aviso, cartao, abrirSacola, visualizacaoRapida, MATERIAL_CURTO, aoMudar: (fn) => ouvintes.push(fn),
     };
 
     document.addEventListener('DOMContentLoaded', () => {
         montarTopo();
         montarRodape();
+        montarAtendimento();
         revelar();
     });
 })();

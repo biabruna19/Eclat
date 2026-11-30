@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./css/loja.css?v=202611301308">
+    <link rel="stylesheet" href="./css/loja.css?v=202611301320">
 </head>
 <body>
 <div id="topo"></div>
@@ -88,9 +88,9 @@
                     <p>Todas as peças vão em caixa de presente, com cartão escrito à mão.</p>
                 </div>
                 <div class="presentes">
-                    <a class="presente revelar" href="colecao.html?ordem=menor"><img src="imagens/editorial/argolas.webp" alt="" loading="lazy"><div><span class="miuda">Presentes</span><h3>Até R$ 500</h3><span class="link-sublinhado">Ver peças</span></div></a>
-                    <a class="presente revelar" href="colecao.html?categoria=aneis"><img src="imagens/editorial/aneis-linho.webp" alt="" loading="lazy"><div><span class="miuda">Presentes</span><h3>De R$ 500 a R$ 1.000</h3><span class="link-sublinhado">Ver peças</span></div></a>
-                    <a class="presente revelar" href="colecao.html?ordem=maior"><img src="imagens/editorial/colar-pedestal.webp" alt="" loading="lazy"><div><span class="miuda">Peças especiais</span><h3>Acima de R$ 1.000</h3><span class="link-sublinhado">Ver peças</span></div></a>
+                    <a class="presente presente-produto revelar" href="colecao.html?ordem=menor" data-faixa="0-500"><span class="presente-foto"></span><div><span class="miuda">Presentes</span><h3>Até R$ 500</h3><span class="link-sublinhado">Ver peças</span></div></a>
+                    <a class="presente presente-produto revelar" href="colecao.html?ordem=menor" data-faixa="500-1000"><span class="presente-foto"></span><div><span class="miuda">Presentes</span><h3>De R$ 500 a R$ 1.000</h3><span class="link-sublinhado">Ver peças</span></div></a>
+                    <a class="presente presente-produto revelar" href="colecao.html?ordem=maior" data-faixa="1000-99999"><span class="presente-foto"></span><div><span class="miuda">Peças especiais</span><h3>Acima de R$ 1.000</h3><span class="link-sublinhado">Ver peças</span></div></a>
                 </div>
             </div>
         </section>
@@ -98,7 +98,7 @@
         <!-- Conjunto -->
         <section class="envolve revelar" style="margin-bottom:130px">
             <div class="conjunto">
-                <div class="conjunto-foto"><img src="imagens/editorial/maos-aneis.webp" alt="Mão com anéis dourados" loading="lazy"></div>
+                <div class="conjunto-foto conjunto-pecas" id="pecasConjunto" aria-hidden="true"></div>
                 <div class="conjunto-texto">
                     <span class="miuda dourada">Monte seu conjunto</span>
                     <h2>Combinações <em>douradas</em></h2>
@@ -124,14 +124,7 @@
                 <span class="miuda dourada">Siga a Éclat</span>
                 <h2><a href="https://www.instagram.com/eclatjoias_oficial/" target="_blank" rel="noopener">@eclatjoias_oficial</a></h2>
             </div>
-            <div class="insta">
-                <a href="https://www.instagram.com/eclatjoias_oficial/" target="_blank" rel="noopener" aria-label="Instagram"><img src="imagens/editorial/retrato-colar.webp" alt="" loading="lazy"></a>
-                <a href="https://www.instagram.com/eclatjoias_oficial/" target="_blank" rel="noopener" aria-label="Instagram"><img src="imagens/editorial/argolas.webp" alt="" loading="lazy"></a>
-                <a href="https://www.instagram.com/eclatjoias_oficial/" target="_blank" rel="noopener" aria-label="Instagram"><img src="imagens/editorial/retrato-maos.webp" alt="" loading="lazy"></a>
-                <a href="https://www.instagram.com/eclatjoias_oficial/" target="_blank" rel="noopener" aria-label="Instagram"><img src="imagens/editorial/colar-pedestal.webp" alt="" loading="lazy"></a>
-                <a href="https://www.instagram.com/eclatjoias_oficial/" target="_blank" rel="noopener" aria-label="Instagram"><img src="imagens/editorial/joias-linho.webp" alt="" loading="lazy"></a>
-                <a href="https://www.instagram.com/eclatjoias_oficial/" target="_blank" rel="noopener" aria-label="Instagram"><img src="imagens/editorial/aneis-linho.webp" alt="" loading="lazy"></a>
-            </div>
+            <div style="text-align:center"><a class="botao botao-contorno" href="https://www.instagram.com/eclatjoias_oficial/" target="_blank" rel="noopener">Seguir no Instagram</a></div>
         </section>
 
         <!-- Newsletter -->
@@ -147,9 +140,9 @@
         </section>
     </main>
 <div id="rodape"></div>
-<script src="./js/catalogo.js?v=202611301308"></script>
-<script src="./js/loja.js?v=202611301308"></script>
-<script src="./js/paginas/inicio.js?v=202611301308"></script>
+<script src="./js/catalogo.js?v=202611301320"></script>
+<script src="./js/loja.js?v=202611301320"></script>
+<script src="./js/paginas/inicio.js?v=202611301320"></script>
 
 </body>
 </html>

@@ -172,6 +172,7 @@
             window._obsBarra = new IntersectionObserver(([e]) => {
                 const mostrar = !e.isIntersecting && e.boundingClientRect.top < 0;
                 barra.classList.toggle('visivel', mostrar);
+                document.body.classList.toggle('com-barra', mostrar);
                 barra.setAttribute('aria-hidden', !mostrar);
                 $('barraAdicionar').tabIndex = mostrar ? 0 : -1;
             });

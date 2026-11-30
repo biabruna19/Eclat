@@ -1,6 +1,9 @@
 /* Nossa história: ícones e números que sobem quando aparecem na tela. */
 (function () {
     document.querySelectorAll('[data-icone]').forEach(el => el.insertAdjacentHTML('afterbegin', Loja.icone(el.dataset.icone)));
+    // capítulo "Hoje": uma peça de cada categoria em ouro
+    document.getElementById('pecasHoje').innerHTML = ['colares-dourado-lumiere', 'brincos-dourado-calisson', 'aneis-dourado-calme']
+        .map(Loja.produto).filter(Boolean).map(p => `<img src="${Loja.img(p.img)}" alt="">`).join('');
     const caixa = document.getElementById('numeros');
     const contar = () => caixa.querySelectorAll('[data-ate]').forEach(el => {
         const fim = +el.dataset.ate, ini = performance.now();

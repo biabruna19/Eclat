@@ -29,11 +29,10 @@
             $('sobre').textContent = col ? (linha === 'prata' ? 'Prata 925' : 'Banhado a ouro 18k') : 'Éclat Collections';
             $('titulo').innerHTML = col ? `Coleção <em>${col.nome}</em>` : c.nome;
             $('descricao').textContent = col ? col.descricao : `${c.nome} em duas coleções: ${c.prata.nome}, em prata, e ${c.dourado.nome}, em dourado.`;
-            // faixa: foto de modelo + duas peças da coleção
+            // faixa: três peças da coleção
             const pecas = Loja.produtos().filter(p => p.categoria === categoria && (!col || p.linha === linha) && p.estoque > 0);
             $('faixa').hidden = false;
-            $('faixa').innerHTML = `<img src="imagens/editorial/${Loja.FOTO_LOOK[categoria]}.webp" alt="">` +
-                pecas.slice(0, 2).map(p => `<img src="${Loja.img(p.img)}" alt="" style="object-fit:contain;padding:8%;background:var(--areia)">`).join('');
+            $('faixa').innerHTML = pecas.filter((_, i) => i % 3 === 0).slice(0, 3).map(p => `<img src="${Loja.img(p.img)}" alt="" style="object-fit:contain;padding:8%;background:var(--areia)">`).join('');
             trilha += col ? `<a href="${Loja.urlColecao(categoria)}">${c.nome}</a><span>/</span><span aria-current="page">${col.nome}</span>` : `<span aria-current="page">${c.nome}</span>`;
             document.title = `${col ? 'Coleção ' + col.nome : c.nome} · Éclat Joias`;
         } else {

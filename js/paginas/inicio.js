@@ -31,8 +31,8 @@
     
     // capítulos das coleções
     const capitulos = [
-        { num: 'I', cat: 'aneis', linha: 'dourado', sub: 'O esplendor do ouro', foto: 'retrato-maos', alt: 'Mãos com anéis dourados' },
-        { num: 'II', cat: 'colares', linha: 'dourado', sub: 'A majestade do ouro', foto: 'joias-linho', alt: 'Colares e brincos dourados sobre linho' },
+        { num: 'I', cat: 'aneis', linha: 'dourado', sub: 'O esplendor do ouro', foto: 'maos-aneis', alt: 'Mãos com anéis dourados' },
+        { num: 'II', cat: 'colares', linha: 'dourado', sub: 'A majestade do ouro', foto: 'colar-pedestal', alt: 'Colares dourados sobre um pedestal' },
     ];
     $('capitulos').innerHTML = capitulos.map((k, i) => {
         const col = CAT[k.cat][k.linha];
@@ -62,6 +62,14 @@
     $('voltar').addEventListener('click', () => $('trilho').scrollBy({ left: -passo(), behavior: 'smooth' }));
     $('avancar').addEventListener('click', () => $('trilho').scrollBy({ left: passo(), behavior: 'smooth' }));
 
+    // presentes por faixa de preço: uma peça de cada faixa (sem repetir fotos de clima)
+    document.querySelectorAll('[data-faixa]').forEach((card, n) => {
+        const [de, ate] = card.dataset.faixa.split('-').map(Number);
+        const pecas = Loja.produtos().filter(p => p.estoque > 0 && p.preco >= de && p.preco < ate && p.linha === 'dourado');
+        const p = pecas[(n * 5) % Math.max(1, pecas.length)];
+        if (p) card.querySelector('.presente-foto').innerHTML = `<img src="${Loja.img(p.img)}" alt="" loading="lazy">`;
+    });
+
     // conjunto
     const conjunto = ['colares-dourado-lumiere', 'brincos-dourado-calisson', 'aneis-dourado-calme'].map(P).filter(Boolean);
     $('itensConjunto').innerHTML = conjunto.map(p => `
@@ -77,6 +85,7 @@
         $('levarConjunto').disabled = !marcados.length;
         $('levarConjunto').textContent = marcados.length ? `Adicionar ${marcados.length === conjunto.length ? 'o conjunto' : marcados.length === 1 ? '1 peça' : marcados.length + ' peças'}` : 'Escolha uma peça';
     }
+    $('pecasConjunto').innerHTML = conjunto.map(p => `<img src="${Loja.img(p.img)}" alt="">`).join('');
     $('itensConjunto').addEventListener('change', totalConjunto);
     $('levarConjunto').addEventListener('click', () => {
         const marcados = [...$('itensConjunto').querySelectorAll('input:checked')].map(i => i.value);
