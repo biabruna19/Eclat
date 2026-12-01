@@ -289,7 +289,7 @@ window.CATALOGO = {
    "nome": "Étoilé",
    "descricao": "Colar Choker Estrela Solitária em Ouro 14K.",
    "preco": 679.9,
-   "img": "imagens/produtos/colares/etoile.webp",
+   "img": "imagens/produtos/colares/etoile-dourado.webp",
    "categoria": "colares",
    "linha": "dourado",
    "estoque": 0

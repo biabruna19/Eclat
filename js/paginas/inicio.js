@@ -24,7 +24,7 @@
     foto(0); girar();
 
     // categorias
-    const capaCat = { colares: 'colares-dourado-lumiere', brincos: 'brincos-dourado-calisson', aneis: 'aneis-dourado-calme', relogios: 'relogios-dourado-amour', braceletes: 'braceletes-dourado-lys-blanc' };
+    const capaCat = { colares: 'colares-dourado-fantaisie', brincos: 'brincos-dourado-calisson', aneis: 'aneis-dourado-calme', relogios: 'relogios-dourado-amour', braceletes: 'braceletes-dourado-lys-blanc' };
     $('categorias').innerHTML = ORDEM.map(c => `
         <a class="categoria revelar" href="${Loja.urlColecao(c)}"><div class="foto"><img src="${Loja.img((P(capaCat[c]) || capa(c, 'dourado')).img)}" alt="" loading="lazy"></div>
             <h3>${CAT[c].nome}</h3><span class="miuda">${CAT[c].dourado.nome} · ${CAT[c].prata.nome}</span></a>`).join('');
@@ -36,7 +36,7 @@
     ];
     $('capitulos').innerHTML = capitulos.map((k, i) => {
         const col = CAT[k.cat][k.linha];
-        const pecas = Loja.produtos().filter(p => p.categoria === k.cat && p.linha === k.linha && p.estoque > 0).slice(0, 3);
+        const pecas = Loja.produtos().filter(p => p.categoria === k.cat && p.linha === k.linha && p.estoque > 0).filter((_, n) => n % 4 === 0).slice(0, 3); // peças variadas, não três parecidas
         return `<article class="capitulo ${i % 2 ? 'invertido' : ''} revelar">
             <div class="capitulo-foto"><img src="imagens/editorial/${k.foto}.webp" alt="${k.alt}" loading="lazy"></div>
             <div class="capitulo-texto">

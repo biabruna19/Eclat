@@ -24,7 +24,7 @@
         const e = u.endereco || {};
         const cepSalvo = e.cep || localStorage.getItem('eclat_cep') || '';
         area.innerHTML = `
-        <h1 class="titulo-pagina">Finalizar compra</h1>
+        <div class="cabeca-colecao cabeca-curta"><span class="sobretitulo">Compra segura</span><h1>Finalizar <em>compra</em></h1></div>
         <ol class="etapas" aria-label="Etapas"><li class="feita">Sacola</li><li class="atual" aria-current="step">Entrega e pagamento</li><li>Confirmação</li></ol>
         <form class="pagina-sacola" id="formCheckout" novalidate style="padding-top:0">
             <div>

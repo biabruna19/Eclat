@@ -32,7 +32,7 @@
             // faixa: três peças da coleção
             const pecas = Loja.produtos().filter(p => p.categoria === categoria && (!col || p.linha === linha) && p.estoque > 0);
             $('faixa').hidden = false;
-            $('faixa').innerHTML = pecas.filter((_, i) => i % 3 === 0).slice(0, 3).map(p => `<img src="${Loja.img(p.img)}" alt="" style="object-fit:contain;padding:8%;background:var(--areia)">`).join('');
+            $('faixa').innerHTML = pecas.filter((_, i) => i % 3 === 0).slice(0, 3).map(p => `<img src="${Loja.img(p.img)}" alt="">`).join('');
             trilha += col ? `<a href="${Loja.urlColecao(categoria)}">${c.nome}</a><span>/</span><span aria-current="page">${col.nome}</span>` : `<span aria-current="page">${c.nome}</span>`;
             document.title = `${col ? 'Coleção ' + col.nome : c.nome} · Éclat Joias`;
         } else {
