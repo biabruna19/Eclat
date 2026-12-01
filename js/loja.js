@@ -483,10 +483,14 @@
             <div class="envolve cabecalho-topo">
                 <div class="cab-esq">
                     <button type="button" class="icone-topo botao-menu" id="abrirMenu" aria-label="Abrir menu" aria-expanded="false" aria-controls="gavetaMenu">${icone('menu')}</button>
-                    <button type="button" class="icone-topo" id="abrirBusca" aria-label="Buscar" aria-expanded="false" aria-controls="painelBusca">${icone('busca')}</button>
-                    <button type="button" class="busca-rotulo miuda" data-abrir-busca>Buscar</button>
+                    <a class="marca" href="${RAIZ}index.html"><img src="${RAIZ}imagens/logo.webp" alt="Éclat Joias" width="424" height="271"></a>
                 </div>
-                <a class="marca" href="${RAIZ}index.html"><img src="${RAIZ}imagens/logo.webp" alt="Éclat Joias" width="424" height="271"></a>
+                <form class="busca-topo" id="buscaForm" role="search" action="${RAIZ}colecao.html" autocomplete="off">
+                    ${icone('busca')}
+                    <label class="sr-only" for="buscaTopo">Buscar joias</label>
+                    <input id="buscaTopo" name="busca" type="search" placeholder="Buscar anéis, colares, pérolas…" role="combobox" aria-expanded="false" aria-controls="sugestoesBusca" aria-autocomplete="list">
+                    <div class="busca-sugestoes" id="sugestoesBusca" role="listbox" hidden></div>
+                </form>
                 <div class="cab-dir">
                     <a class="icone-topo" href="${RAIZ}${conta[0]}" aria-label="${conta[1]}">${icone(conta[2])}</a>
                     <a class="icone-topo" href="${RAIZ}favoritos.html" aria-label="Favoritos">${icone('coracao')}<span class="bolinha" data-contador="favoritos"></span></a>
@@ -507,21 +511,12 @@
                 <div class="nav-item"><a href="${RAIZ}servicos.html">Serviços</a></div>
                 <div class="nav-item"><a href="${RAIZ}sobre.html">Nossa história</a></div>
             </nav>
-            <div class="busca-painel" id="painelBusca" hidden>
-                <form class="envolve" role="search" action="${RAIZ}colecao.html">
-                    ${icone('busca')}
-                    <label class="sr-only" for="buscaTopo">Buscar joias</label>
-                    <input id="buscaTopo" name="busca" type="search" placeholder="O que você procura? Pérola, ouro, safira…" autocomplete="off">
-                    <button type="button" class="icone-topo" id="fecharBusca" aria-label="Fechar busca">${icone('fechar')}</button>
-                </form>
-            </div>
         </header>
         <div class="gaveta gaveta-esquerda" id="gavetaMenu" aria-hidden="true">
             <div class="gaveta-fundo" data-fechar-gaveta></div>
             <div class="gaveta-painel" role="dialog" aria-modal="true" aria-label="Menu">
                 <div class="gaveta-cabeca"><img src="${RAIZ}imagens/logo.webp" alt="Éclat Joias" style="height:38px;width:auto"><button type="button" class="botao-icone" data-fechar-gaveta aria-label="Fechar menu">${icone('fechar')}</button></div>
                 <div class="gaveta-corpo menu-celular">
-                    <form role="search" action="${RAIZ}colecao.html"><label class="sr-only" for="buscaCel">Buscar joias</label><input id="buscaCel" name="busca" type="search" placeholder="Buscar joias"></form>
                     ${ORDEM.map(c => `
                     <details><summary>${CAT[c].nome}${icone('baixo')}</summary>
                         <a href="${urlColecao(c)}">Ver todos</a>
@@ -546,18 +541,7 @@
 
         document.getElementById('abrirMenu').addEventListener('click', () => abrirGaveta('gavetaMenu', document.getElementById('abrirMenu')));
         document.getElementById('abrirSacola').addEventListener('click', () => abrirSacola());
-        // busca que abre embaixo do menu
-        const busca = document.getElementById('painelBusca');
-        const botaoBusca = document.getElementById('abrirBusca');
-        const alternarBusca = (abrir) => {
-            busca.hidden = !abrir;
-            botaoBusca.setAttribute('aria-expanded', abrir);
-            if (abrir) document.getElementById('buscaTopo').focus(); else botaoBusca.focus();
-        };
-        botaoBusca.addEventListener('click', () => alternarBusca(busca.hidden));
-        document.querySelectorAll('[data-abrir-busca]').forEach(b => b.addEventListener('click', () => alternarBusca(busca.hidden)));
-        document.getElementById('fecharBusca').addEventListener('click', () => alternarBusca(false));
-        busca.addEventListener('keydown', (e) => { if (e.key === 'Escape') alternarBusca(false); });
+        iniciarBusca();
         // cabeçalho encolhe ao rolar
         const cab = document.getElementById('cabecalho');
         addEventListener('scroll', () => cab.classList.toggle('rolou', scrollY > 40), { passive: true });
@@ -571,6 +555,43 @@
         const termo = new URLSearchParams(location.search).get('busca');
         if (termo) document.querySelectorAll('input[name="busca"]').forEach(i => { i.value = termo; });
         atualizarContadores();
+    }
+
+    // ---------- Busca do topo (sugestões enquanto digita) ----------
+    const semAcento = (t) => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    function iniciarBusca() {
+        const form = document.getElementById('buscaForm');
+        const campo = document.getElementById('buscaTopo');
+        const caixa = document.getElementById('sugestoesBusca');
+        let ativo = -1;
+        const fechar = () => { caixa.hidden = true; campo.setAttribute('aria-expanded', 'false'); ativo = -1; };
+        const desenhar = () => {
+            const termo = semAcento(campo.value.trim());
+            if (termo.length < 2) return fechar();
+            const termos = termo.split(/\s+/);
+            const achados = produtos().filter(p => {
+                const texto = semAcento(`${p.nome} ${colecao(p)} ${CAT[p.categoria].nome} ${CAT[p.categoria].singular} ${p.linha} ${p.descricao}`);
+                return termos.every(t => texto.includes(t));
+            });
+            caixa.innerHTML = achados.length ? achados.slice(0, 5).map(p => `
+                <a role="option" href="${RAIZ}produto.html?id=${encodeURIComponent(p.id)}"><img src="${img(p.img)}" alt=""><span><strong>${escapar(p.nome)}</strong><small>${escapar(CAT[p.categoria].singular)} · ${escapar(colecao(p))}</small></span><em>${real(p.preco)}</em></a>`).join('')
+                + `<button type="submit" class="busca-todos">Ver ${achados.length} ${achados.length === 1 ? 'resultado' : 'resultados'} ${icone('seta')}</button>`
+                : `<p class="busca-nada">Nada encontrado para “${escapar(campo.value.trim())}”.</p>`;
+            caixa.hidden = false; campo.setAttribute('aria-expanded', 'true'); ativo = -1;
+        };
+        campo.addEventListener('input', desenhar);
+        campo.addEventListener('focus', () => { if (campo.value.trim().length >= 2) desenhar(); });
+        campo.addEventListener('keydown', (e) => {
+            const opcoes = [...caixa.querySelectorAll('[role="option"]')];
+            if (e.key === 'Escape') { fechar(); return; }
+            if (!opcoes.length || caixa.hidden || !['ArrowDown', 'ArrowUp', 'Enter'].includes(e.key)) return;
+            if (e.key === 'Enter') { if (ativo >= 0) { e.preventDefault(); opcoes[ativo].click(); } return; }
+            e.preventDefault();
+            ativo = (ativo + (e.key === 'ArrowDown' ? 1 : -1) + opcoes.length) % opcoes.length;
+            opcoes.forEach((o, i) => o.classList.toggle('ativo', i === ativo));
+        });
+        form.addEventListener('submit', (e) => { if (!campo.value.trim()) { e.preventDefault(); campo.focus(); } });
+        document.addEventListener('click', (e) => { if (!form.contains(e.target)) fechar(); });
     }
 
     let focoAntes = null;
