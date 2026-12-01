@@ -16,7 +16,7 @@ A loja funciona do começo ao fim: dá para escolher as joias, montar a sacola, 
 
 ## Visual
 
-O layout segue o estilo das joalherias de luxo: logo à esquerda, busca junto dos ícones de conta, favoritos e sacola (com sugestões enquanto você digita), menu em letras pequenas com um menu grande que mostra as coleções, muito espaço vazio, botões retos e traços finos em dourado. Todas as páginas usam o mesmo cabeçalho, rodapé e estilo de título. Cada joia tem uma foto própria (nenhuma se repete), recortada no mesmo formato e com o mesmo tom quente, e a descrição de cada peça foi escrita a partir da foto. Cada cartão tem visualização rápida, e a página do produto mostra uma barra de compra fixa ao rolar.
+O layout segue o estilo das joalherias de luxo: logo à esquerda, abas das categorias no meio e ícones à direita; a lupa abre um painel de busca com os mais buscados e sugestões com foto enquanto você digita, menu em letras pequenas com um menu grande que mostra as coleções, muito espaço vazio, botões retos e traços finos em dourado. Todas as páginas usam o mesmo cabeçalho, rodapé e estilo de título. Cada joia tem uma foto própria (nenhuma se repete), recortada no mesmo formato e com o mesmo tom quente, e a descrição de cada peça foi escrita a partir da foto. Cada cartão tem visualização rápida, e a página do produto mostra uma barra de compra fixa ao rolar.
 
 ## O que dá para fazer
 

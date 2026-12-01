@@ -485,32 +485,40 @@
                     <button type="button" class="icone-topo botao-menu" id="abrirMenu" aria-label="Abrir menu" aria-expanded="false" aria-controls="gavetaMenu">${icone('menu')}</button>
                     <a class="marca" href="${RAIZ}index.html"><img src="${RAIZ}imagens/logo.webp" alt="Éclat Joias" width="424" height="271"></a>
                 </div>
+                <nav class="navegacao miuda" aria-label="Categorias">
+                    ${ORDEM.map(c => `
+                    <div class="nav-item ${atual === c ? 'ativo' : ''}"><a href="${urlColecao(c)}">${CAT[c].nome}</a>
+                        <div class="mega"><div class="envolve mega-grade">
+                            <div class="mega-lista"><h3>${CAT[c].nome}</h3>
+                                <a href="${urlColecao(c)}">Ver todos</a><a href="${urlColecao(c, 'dourado')}">Coleção ${CAT[c].dourado.nome}</a><a href="${urlColecao(c, 'prata')}">Coleção ${CAT[c].prata.nome}</a></div>
+                            ${['dourado', 'prata'].map(l => { const p = capaColecao(c, l); return `
+                            <a class="mega-card" href="${urlColecao(c, l)}"><div class="foto">${p ? `<img src="${img(p.img)}" alt="" loading="lazy">` : ''}</div>
+                                <div><span class="miuda dourada">${l === 'dourado' ? 'Ouro 18k' : 'Prata 925'}</span><h4>${CAT[c][l].nome}</h4><p>${escapar(CAT[c][l].descricao)}</p><span class="link-sublinhado">Descobrir</span></div></a>`; }).join('')}
+                        </div></div>
+                    </div>`).join('')}
+                    <div class="nav-item"><a href="${RAIZ}servicos.html">Serviços</a></div>
+                    <div class="nav-item"><a href="${RAIZ}sobre.html">Nossa história</a></div>
+                </nav>
                 <div class="cab-dir">
-                <form class="busca-topo" id="buscaForm" role="search" action="${RAIZ}colecao.html" autocomplete="off">
-                    ${icone('busca')}
-                    <label class="sr-only" for="buscaTopo">Buscar joias</label>
-                    <input id="buscaTopo" name="busca" type="search" placeholder="Buscar joias…" role="combobox" aria-expanded="false" aria-controls="sugestoesBusca" aria-autocomplete="list">
-                    <div class="busca-sugestoes" id="sugestoesBusca" role="listbox" hidden></div>
-                </form>
+                    <button type="button" class="icone-topo" id="abrirBusca" aria-label="Buscar" aria-expanded="false" aria-controls="painelBusca">${icone('busca')}</button>
                     <a class="icone-topo" href="${RAIZ}${conta[0]}" aria-label="${conta[1]}">${icone(conta[2])}</a>
                     <a class="icone-topo" href="${RAIZ}favoritos.html" aria-label="Favoritos">${icone('coracao')}<span class="bolinha" data-contador="favoritos"></span></a>
                     <button type="button" class="icone-topo" id="abrirSacola" aria-label="Sacola" aria-controls="gavetaSacola">${icone('sacola')}<span class="bolinha" data-contador="sacola"></span></button>
                 </div>
             </div>
-            <nav class="navegacao miuda" aria-label="Categorias">
-                ${ORDEM.map(c => `
-                <div class="nav-item ${atual === c ? 'ativo' : ''}"><a href="${urlColecao(c)}">${CAT[c].nome}</a>
-                    <div class="mega"><div class="envolve mega-grade">
-                        <div class="mega-lista"><h3>${CAT[c].nome}</h3>
-                            <a href="${urlColecao(c)}">Ver todos</a><a href="${urlColecao(c, 'dourado')}">Coleção ${CAT[c].dourado.nome}</a><a href="${urlColecao(c, 'prata')}">Coleção ${CAT[c].prata.nome}</a></div>
-                        ${['dourado', 'prata'].map(l => { const p = capaColecao(c, l); return `
-                        <a class="mega-card" href="${urlColecao(c, l)}"><div class="foto">${p ? `<img src="${img(p.img)}" alt="" loading="lazy">` : ''}</div>
-                            <div><span class="miuda dourada">${l === 'dourado' ? 'Ouro 18k' : 'Prata 925'}</span><h4>${CAT[c][l].nome}</h4><p>${escapar(CAT[c][l].descricao)}</p><span class="link-sublinhado">Descobrir</span></div></a>`; }).join('')}
-                    </div></div>
-                </div>`).join('')}
-                <div class="nav-item"><a href="${RAIZ}servicos.html">Serviços</a></div>
-                <div class="nav-item"><a href="${RAIZ}sobre.html">Nossa história</a></div>
-            </nav>
+            <div class="busca-painel" id="painelBusca" hidden>
+                <div class="envolve busca-painel-dentro">
+                    <form class="busca-campo" id="buscaForm" role="search" action="${RAIZ}colecao.html" autocomplete="off">
+                        ${icone('busca')}
+                        <label class="sr-only" for="buscaTopo">Buscar joias</label>
+                        <input id="buscaTopo" name="busca" type="search" placeholder="O que você procura?" aria-controls="sugestoesBusca">
+                        <button type="button" class="icone-topo" id="fecharBusca" aria-label="Fechar busca">${icone('fechar')}</button>
+                    </form>
+                    <div class="busca-populares"><span>Mais buscados:</span>${['Argolas', 'Pérolas', 'Solitário', 'Relógio rosé', 'Corrente fina'].map(t => `<a href="${RAIZ}colecao.html?busca=${encodeURIComponent(t)}">${t}</a>`).join('')}</div>
+                    <p class="busca-titulo miuda" id="buscaTitulo">Sugestões para você</p>
+                    <div class="busca-sugestoes" id="sugestoesBusca" aria-live="polite"></div>
+                </div>
+            </div>
         </header>
         <div class="gaveta gaveta-esquerda" id="gavetaMenu" aria-hidden="true">
             <div class="gaveta-fundo" data-fechar-gaveta></div>
@@ -560,38 +568,42 @@
     // ---------- Busca do topo (sugestões enquanto digita) ----------
     const semAcento = (t) => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     function iniciarBusca() {
+        const painel = document.getElementById('painelBusca');
+        const botao = document.getElementById('abrirBusca');
         const form = document.getElementById('buscaForm');
         const campo = document.getElementById('buscaTopo');
         const caixa = document.getElementById('sugestoesBusca');
-        let ativo = -1;
-        const fechar = () => { caixa.hidden = true; campo.setAttribute('aria-expanded', 'false'); ativo = -1; };
+        const titulo = document.getElementById('buscaTitulo');
+        const DESTAQUES = ['brincos-dourado-calisson', 'colares-dourado-fantaisie', 'aneis-dourado-calme', 'relogios-dourado-charme'];
+        const cartaoBusca = (p) => `<a class="busca-item" href="${RAIZ}produto.html?id=${encodeURIComponent(p.id)}"><img src="${img(p.img)}" alt=""><strong>${escapar(p.nome)}</strong><small>${escapar(CAT[p.categoria].singular)} · ${real(p.preco)}</small></a>`;
         const desenhar = () => {
-            const termo = semAcento(campo.value.trim());
-            if (termo.length < 2) return fechar();
+            const bruto = campo.value.trim();
+            const termo = semAcento(bruto);
+            if (termo.length < 2) {
+                titulo.textContent = 'Sugestões para você';
+                caixa.innerHTML = DESTAQUES.map(id => produtos().find(p => p.id === id)).filter(Boolean).map(cartaoBusca).join('');
+                return;
+            }
             const termos = termo.split(/\s+/);
             const achados = produtos().filter(p => {
                 const texto = semAcento(`${p.nome} ${colecao(p)} ${CAT[p.categoria].nome} ${CAT[p.categoria].singular} ${p.linha} ${p.descricao}`);
                 return termos.every(t => texto.includes(t));
             });
-            caixa.innerHTML = achados.length ? achados.slice(0, 5).map(p => `
-                <a role="option" href="${RAIZ}produto.html?id=${encodeURIComponent(p.id)}"><img src="${img(p.img)}" alt=""><span><strong>${escapar(p.nome)}</strong><small>${escapar(CAT[p.categoria].singular)} · ${escapar(colecao(p))}</small></span><em>${real(p.preco)}</em></a>`).join('')
-                + `<button type="submit" class="busca-todos">Ver ${achados.length} ${achados.length === 1 ? 'resultado' : 'resultados'} ${icone('seta')}</button>`
-                : `<p class="busca-nada">Nada encontrado para “${escapar(campo.value.trim())}”.</p>`;
-            caixa.hidden = false; campo.setAttribute('aria-expanded', 'true'); ativo = -1;
+            titulo.innerHTML = achados.length ? `${achados.length} ${achados.length === 1 ? 'joia encontrada' : 'joias encontradas'} <button type="submit" form="buscaForm" class="busca-todos">Ver todas ${icone('seta')}</button>` : '';
+            caixa.innerHTML = achados.length ? achados.slice(0, 4).map(cartaoBusca).join('') : `<p class="busca-nada">Nada encontrado para “${escapar(bruto)}”. Tente “argola”, “pérola” ou “relógio”.</p>`;
         };
+        const alternar = (abrir) => {
+            painel.hidden = !abrir;
+            botao.setAttribute('aria-expanded', abrir);
+            document.getElementById('cabecalho').classList.toggle('buscando', abrir);
+            if (abrir) { desenhar(); campo.focus(); } else botao.focus();
+        };
+        botao.addEventListener('click', () => alternar(painel.hidden));
+        document.getElementById('fecharBusca').addEventListener('click', () => alternar(false));
+        painel.addEventListener('keydown', (e) => { if (e.key === 'Escape') alternar(false); });
         campo.addEventListener('input', desenhar);
-        campo.addEventListener('focus', () => { if (campo.value.trim().length >= 2) desenhar(); });
-        campo.addEventListener('keydown', (e) => {
-            const opcoes = [...caixa.querySelectorAll('[role="option"]')];
-            if (e.key === 'Escape') { fechar(); return; }
-            if (!opcoes.length || caixa.hidden || !['ArrowDown', 'ArrowUp', 'Enter'].includes(e.key)) return;
-            if (e.key === 'Enter') { if (ativo >= 0) { e.preventDefault(); opcoes[ativo].click(); } return; }
-            e.preventDefault();
-            ativo = (ativo + (e.key === 'ArrowDown' ? 1 : -1) + opcoes.length) % opcoes.length;
-            opcoes.forEach((o, i) => o.classList.toggle('ativo', i === ativo));
-        });
         form.addEventListener('submit', (e) => { if (!campo.value.trim()) { e.preventDefault(); campo.focus(); } });
-        document.addEventListener('click', (e) => { if (!form.contains(e.target)) fechar(); });
+        document.addEventListener('click', (e) => { if (!painel.hidden && !painel.contains(e.target) && !botao.contains(e.target)) alternar(false); });
     }
 
     let focoAntes = null;
