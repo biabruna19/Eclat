@@ -961,3 +961,20 @@ body.com-barra .atendimento-flutuante { bottom: 108px; }
 .cabeca-curta h1 { font-size: clamp(40px, 4.4vw, 64px); margin-bottom: 8px; }
 .cabeca-curta .contagem { margin: 0; }
 .cabeca-curta + .etapas { margin-top: 0; justify-content: center; }
+
+/* ============ Busca junto dos ícones (à direita) ============ */
+.cabecalho-topo { grid-template-columns: auto 1fr; gap: 24px; }
+.cab-dir { gap: 10px; }
+.cab-dir .busca-topo { width: 250px; height: 42px; margin-right: 10px; transition: width .35s cubic-bezier(.2, .7, .2, 1), border-color .25s, box-shadow .25s; }
+.cab-dir .busca-topo:focus-within { width: 340px; }
+.cab-dir .busca-sugestoes { left: auto; right: 0; width: 400px; }
+@media (max-width: 900px) {
+    .cabecalho-topo { grid-template-columns: 1fr auto auto auto; column-gap: 2px; }
+    .cab-dir { display: contents; }
+    .cab-esq { grid-column: 1; grid-row: 1; }
+    .cab-dir > :nth-child(2) { grid-column: 2; grid-row: 1; }
+    .cab-dir > :nth-child(3) { grid-column: 3; grid-row: 1; }
+    .cab-dir > :nth-child(4) { grid-column: 4; grid-row: 1; }
+    .cab-dir .busca-topo, .cab-dir .busca-topo:focus-within { width: auto; margin-right: 0; grid-column: 1 / -1; grid-row: 2; }
+    .cab-dir .busca-sugestoes { left: 0; width: auto; }
+}

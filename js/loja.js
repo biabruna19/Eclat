@@ -395,7 +395,7 @@
             <div class="rapido-info">
                 <span class="sobretitulo">${c.singular} · Coleção ${escapar(colecao(p))}</span>
                 <h2 id="tituloRapido">${escapar(p.nome)}</h2>
-                <p class="rapido-desc">${escapar(p.descricao)}.</p>
+                <p class="rapido-desc">${escapar(p.descricao.replace(/\.?$/, "."))}</p>
                 <p class="preco-grande">${real(p.preco)}</p>
                 <p class="parcelas">${parcelas(p.preco)} · ${real(p.preco * (1 - DESCONTO_PIX))} no Pix</p>
                 ${precisaTamanho(p) && !esgotado ? `
@@ -485,13 +485,13 @@
                     <button type="button" class="icone-topo botao-menu" id="abrirMenu" aria-label="Abrir menu" aria-expanded="false" aria-controls="gavetaMenu">${icone('menu')}</button>
                     <a class="marca" href="${RAIZ}index.html"><img src="${RAIZ}imagens/logo.webp" alt="Éclat Joias" width="424" height="271"></a>
                 </div>
+                <div class="cab-dir">
                 <form class="busca-topo" id="buscaForm" role="search" action="${RAIZ}colecao.html" autocomplete="off">
                     ${icone('busca')}
                     <label class="sr-only" for="buscaTopo">Buscar joias</label>
-                    <input id="buscaTopo" name="busca" type="search" placeholder="Buscar anéis, colares, pérolas…" role="combobox" aria-expanded="false" aria-controls="sugestoesBusca" aria-autocomplete="list">
+                    <input id="buscaTopo" name="busca" type="search" placeholder="Buscar joias…" role="combobox" aria-expanded="false" aria-controls="sugestoesBusca" aria-autocomplete="list">
                     <div class="busca-sugestoes" id="sugestoesBusca" role="listbox" hidden></div>
                 </form>
-                <div class="cab-dir">
                     <a class="icone-topo" href="${RAIZ}${conta[0]}" aria-label="${conta[1]}">${icone(conta[2])}</a>
                     <a class="icone-topo" href="${RAIZ}favoritos.html" aria-label="Favoritos">${icone('coracao')}<span class="bolinha" data-contador="favoritos"></span></a>
                     <button type="button" class="icone-topo" id="abrirSacola" aria-label="Sacola" aria-controls="gavetaSacola">${icone('sacola')}<span class="bolinha" data-contador="sacola"></span></button>

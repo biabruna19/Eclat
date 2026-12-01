@@ -11,7 +11,7 @@
 
     const MATERIAL = {
         prata: { nome: 'Prata 925', cuidados: 'Guarde separada das outras peças, longe da umidade. Para limpar, use flanela macia; evite perfume e cloro.' },
-        dourado: { nome: 'Banho de ouro 18k', cuidados: 'Evite contato com perfume, cremes, cloro e água do mar. Limpe com flanela seca e guarde na embalagem.' },
+        dourado: { nome: 'Ouro 18k', cuidados: 'Evite contato com perfume, cremes, cloro e água do mar. Limpe com flanela seca e guarde na embalagem.' },
     };
 
     function desenhar() {
@@ -37,7 +37,7 @@
             <div class="detalhe">
                 <span class="sobretitulo">${c.singular} · Coleção ${escapar(col.nome)}</span>
                 <h1>${escapar(p.nome)}</h1>
-                <p class="descricao">${escapar(p.descricao)}.</p>
+                <p class="descricao">${escapar(p.descricao.replace(/\.?$/, "."))}</p>
                 <div id="precos"></div>
                 <p class="disponibilidade ${disp[0]}">${disp[1]}</p>
                 ${Loja.precisaTamanho(p) ? `
@@ -91,7 +91,7 @@
                 <div class="sanfona">
                     <details open><summary>Detalhes da peça ${icone('mais')}</summary>
                         <ul>
-                            <li><strong>Material:</strong> ${MATERIAL[p.linha].nome}</li>
+                            <li><strong>Material:</strong> ${p.categoria === 'relogios' ? (p.linha === 'prata' ? 'Aço inoxidável' : 'Aço com banho de ouro 18k') : MATERIAL[p.linha].nome}</li>
                             <li><strong>Coleção:</strong> ${escapar(col.nome)}: ${escapar(col.descricao)}</li>
                             <li><strong>Código:</strong> ${p.id.toUpperCase()}</li>
                         </ul>

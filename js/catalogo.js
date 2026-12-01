@@ -87,7 +87,7 @@ window.CATALOGO = {
   {
    "id": "colares-prata-etoile",
    "nome": "Étoile",
-   "descricao": "Colar em Prata 900. Cravejado com safiras azuis",
+   "descricao": "Pingente retangular de cristal com halo de zircônias, em corrente fina de prata 925.",
    "preco": 899.9,
    "img": "imagens/produtos/colares/etoile.webp",
    "categoria": "colares",
@@ -97,7 +97,7 @@ window.CATALOGO = {
   {
    "id": "colares-prata-coeur",
    "nome": "Coeur",
-   "descricao": "Colar Romântico em Prata 825. Pingente central de coração",
+   "descricao": "Pingente oval de pedra verde-esmeralda com halo de zircônias, em corrente fina de prata 925.",
    "preco": 880.0,
    "img": "imagens/produtos/colares/coeur.webp",
    "categoria": "colares",
@@ -107,7 +107,7 @@ window.CATALOGO = {
   {
    "id": "colares-prata-brillant",
    "nome": "Brillant",
-   "descricao": "Colar em Prata 925 Pingente de cristal",
+   "descricao": "Pingente redondo de cristal cercado por pétalas de zircônias, como um sol, em prata 925.",
    "preco": 900.0,
    "img": "imagens/produtos/colares/brillant.webp",
    "categoria": "colares",
@@ -117,7 +117,7 @@ window.CATALOGO = {
   {
    "id": "colares-prata-diamant",
    "nome": "Diamant",
-   "descricao": "Colar em Prata 900 Pingente central de pedra gota rosada",
+   "descricao": "Corrente grumet de elos médios em prata 925, polida e com brilho espelhado.",
    "preco": 1199.0,
    "img": "imagens/produtos/colares/diamant.webp",
    "categoria": "colares",
@@ -127,7 +127,7 @@ window.CATALOGO = {
   {
    "id": "colares-prata-mure",
    "nome": "Mûre",
-   "descricao": "Colar em Prata 800 Pingente de ametista quadrada de zircônias.",
+   "descricao": "Fio de pérolas de cultura com fecho em prata 925, apresentado em estojo.",
    "preco": 799.99,
    "img": "imagens/produtos/colares/mure.webp",
    "categoria": "colares",
@@ -137,7 +137,7 @@ window.CATALOGO = {
   {
    "id": "colares-prata-perles",
    "nome": "Perles",
-   "descricao": "Colar Clássico em Prata 900 Com fio de pérolas de cultura delicadas",
+   "descricao": "Choker de corrente fina em prata 925 com pingente alongado de pérola barroca.",
    "preco": 900.0,
    "img": "imagens/produtos/colares/perles.webp",
    "categoria": "colares",
@@ -147,7 +147,7 @@ window.CATALOGO = {
   {
    "id": "colares-prata-eblouissant",
    "nome": "Éblouissant",
-   "descricao": "Colar Choker Duplo em Prata 800 Pingente de leque de esmeraldas e pérola.",
+   "descricao": "Corrente grumet longa em prata 925 escurecida, com detalhe esculpido no fecho.",
    "preco": 899.0,
    "img": "imagens/produtos/colares/eblouissant.webp",
    "categoria": "colares",
@@ -157,7 +157,7 @@ window.CATALOGO = {
   {
    "id": "colares-prata-charmant",
    "nome": "Charmant",
-   "descricao": "Colar em Prata 925 Com Safira gota e pontos de luz",
+   "descricao": "Corrente de bolinhas em prata 925 com pingente de cruz lisa.",
    "preco": 699.0,
    "img": "imagens/produtos/colares/charmant.webp",
    "categoria": "colares",
@@ -167,7 +167,7 @@ window.CATALOGO = {
   {
    "id": "colares-prata-precieux",
    "nome": "Précieux",
-   "descricao": "Colar em Prata 850 Com Ônix preto central",
+   "descricao": "Corrente grumet larga em prata 925, de elos achatados e acabamento polido.",
    "preco": 999.0,
    "img": "imagens/produtos/colares/precieux.webp",
    "categoria": "colares",
@@ -177,7 +177,7 @@ window.CATALOGO = {
   {
    "id": "colares-prata-fleur",
    "nome": "Fleur",
-   "descricao": "Colar em Prata 925 Com flor central de turmalina rosa",
+   "descricao": "Pingente de dragão esculpido em prata 925, com corrente de elos e acabamento envelhecido.",
    "preco": 895.0,
    "img": "imagens/produtos/colares/fleur.webp",
    "categoria": "colares",
@@ -187,7 +187,7 @@ window.CATALOGO = {
   {
    "id": "colares-prata-luxe",
    "nome": "Luxe",
-   "descricao": "Colar em Prata 925 Com ônix e pérolas",
+   "descricao": "Corrente grumet fina em prata 925 escurecida, com pingente esculpido.",
    "preco": 899.0,
    "img": "imagens/produtos/colares/luxe.webp",
    "categoria": "colares",
@@ -197,7 +197,7 @@ window.CATALOGO = {
   {
    "id": "colares-prata-ciel",
    "nome": "Ciel",
-   "descricao": "Colar Choker em Prata 925 Com estrela e pedras azuis.",
+   "descricao": "Choker grumet de elos grossos e polidos em prata 925.",
    "preco": 499.0,
    "img": "imagens/produtos/colares/ciel.webp",
    "categoria": "colares",
@@ -207,7 +207,7 @@ window.CATALOGO = {
   {
    "id": "colares-dourado-courant",
    "nome": "Courant",
-   "descricao": "Colar em ouro 15K de design múltiplo",
+   "descricao": "Corrente veneziana fina em ouro 18k, delicada para usar sozinha ou em camadas.",
    "preco": 799.0,
    "img": "imagens/produtos/colares/courant.webp",
    "categoria": "colares",
@@ -217,7 +217,7 @@ window.CATALOGO = {
   {
    "id": "colares-dourado-joie",
    "nome": "Joie",
-   "descricao": "Colar em Ouro 18K de duas voltas com pingentes coloridos",
+   "descricao": "Corrente fina de elos torcidos em ouro 18k, com brilho discreto.",
    "preco": 495.0,
    "img": "imagens/produtos/colares/joie.webp",
    "categoria": "colares",
@@ -227,7 +227,7 @@ window.CATALOGO = {
   {
    "id": "colares-dourado-argent",
    "nome": "Argent",
-   "descricao": "Gargantilha Choker de Elos Grossos em Ouro 14K",
+   "descricao": "Corrente longa e fina em ouro 18k, para usar mais baixa sobre o colo.",
    "preco": 999.0,
    "img": "imagens/produtos/colares/argent.webp",
    "categoria": "colares",
@@ -237,7 +237,7 @@ window.CATALOGO = {
   {
    "id": "colares-dourado-monde",
    "nome": "Monde",
-   "descricao": "Colar Choker em Ouro 18K com mini pingentes de coração",
+   "descricao": "Corrente fina em ouro 18k de comprimento médio, ideal para receber pingentes.",
    "preco": 890.99,
    "img": "imagens/produtos/colares/monde.webp",
    "categoria": "colares",
@@ -247,7 +247,7 @@ window.CATALOGO = {
   {
    "id": "colares-dourado-eclaire",
    "nome": "Éclairé",
-   "descricao": "Gargantilha Choker Fita em Ouro 10K",
+   "descricao": "Corrente cordão fina em ouro 18k, com acabamento polido.",
    "preco": 599.99,
    "img": "imagens/produtos/colares/eclaire.webp",
    "categoria": "colares",
@@ -257,7 +257,7 @@ window.CATALOGO = {
   {
    "id": "colares-dourado-dore",
    "nome": "Doré",
-   "descricao": "Colar em Ouro 16K com pingente de coração único",
+   "descricao": "Corrente de elos achatados em ouro 18k, um pouco mais encorpada.",
    "preco": 900.0,
    "img": "imagens/produtos/colares/dore.webp",
    "categoria": "colares",
@@ -267,7 +267,7 @@ window.CATALOGO = {
   {
    "id": "colares-dourado-battement",
    "nome": "Battement",
-   "descricao": "Colar em Ouro 15K com pingente de coração de zircônia",
+   "descricao": "Corrente espiga trançada em ouro 18k, com caimento leve.",
    "preco": 790.0,
    "img": "imagens/produtos/colares/battement.webp",
    "categoria": "colares",
@@ -277,7 +277,7 @@ window.CATALOGO = {
   {
    "id": "colares-dourado-univers",
    "nome": "Univers",
-   "descricao": "Colar Choker Celestial em Ouro 18K com luas e estrelas de zircônia",
+   "descricao": "Trio de correntes finas em ouro 18k em três comprimentos, para montar camadas.",
    "preco": 699.0,
    "img": "imagens/produtos/colares/univers.webp",
    "categoria": "colares",
@@ -287,7 +287,7 @@ window.CATALOGO = {
   {
    "id": "colares-dourado-etoile",
    "nome": "Étoilé",
-   "descricao": "Colar Choker Estrela Solitária em Ouro 14K.",
+   "descricao": "Corrente cordão encorpada em ouro 18k, com elos trançados que refletem a luz.",
    "preco": 679.9,
    "img": "imagens/produtos/colares/etoile-dourado.webp",
    "categoria": "colares",
@@ -297,7 +297,7 @@ window.CATALOGO = {
   {
    "id": "colares-dourado-fantaisie",
    "nome": "Fantaisie",
-   "descricao": "Colar Choker em Ouro 18K com pequenas contas de rubi.",
+   "descricao": "Pingente de flor de quatro pétalas em ouro 18k com centro cravejado, em corrente fina.",
    "preco": 889.9,
    "img": "imagens/produtos/colares/fantaisie.webp",
    "categoria": "colares",
@@ -307,7 +307,7 @@ window.CATALOGO = {
   {
    "id": "colares-dourado-lumiere",
    "nome": "Lumiere",
-   "descricao": "Colar Choker em Ouro 15K com pérolas e pingentes de folha",
+   "descricao": "Pingente de estrela cravejada de zircônias em ouro 18k, com corrente espiga.",
    "preco": 600.0,
    "img": "imagens/produtos/colares/lumiere.webp",
    "categoria": "colares",
@@ -317,7 +317,7 @@ window.CATALOGO = {
   {
    "id": "colares-dourado-lune",
    "nome": "Lune",
-   "descricao": "Colar Ponto de Luz em Ouro 14K com pedra redonda.",
+   "descricao": "Colar de duas voltas em ouro 18k: uma de pérolas barrocas e outra com medalhas cunhadas.",
    "preco": 699.0,
    "img": "imagens/produtos/colares/lune.webp",
    "categoria": "colares",
@@ -327,7 +327,7 @@ window.CATALOGO = {
   {
    "id": "brincos-prata-salidou",
    "nome": "Salidou",
-   "descricao": "Prata 925 Argola Lisa 20mm",
+   "descricao": "Ponto de luz redondo em prata 925, com pedra azul, preta ou verde.",
    "preco": 299.0,
    "img": "imagens/produtos/brincos/salidou.webp",
    "categoria": "brincos",
@@ -337,7 +337,7 @@ window.CATALOGO = {
   {
    "id": "brincos-prata-gateau-basque",
    "nome": "Gâteau Basque",
-   "descricao": "Prata 925 Coração Vazado 12mm",
+   "descricao": "Brinco redondo de cristal com halo duplo de zircônias, em prata 925.",
    "preco": 495.0,
    "img": "imagens/produtos/brincos/gateau-basque.webp",
    "categoria": "brincos",
@@ -347,7 +347,7 @@ window.CATALOGO = {
   {
    "id": "brincos-prata-cugneaux",
    "nome": "Cugneaux",
-   "descricao": "Prata 925 Pêndulo Oval Polido",
+   "descricao": "Ponto de luz com pedra azul-safira em quatro garras, prata 925 e tarraxa de rosca.",
    "preco": 319.0,
    "img": "imagens/produtos/brincos/cugneaux.webp",
    "categoria": "brincos",
@@ -357,7 +357,7 @@ window.CATALOGO = {
   {
    "id": "brincos-prata-tourton",
    "nome": "Tourton",
-   "descricao": "Prata 925 Geométrico Minimalista",
+   "descricao": "Brinco redondo de cristal com halo de zircônias e acabamento espelhado, em prata 925.",
    "preco": 799.0,
    "img": "imagens/produtos/brincos/tourton.webp",
    "categoria": "brincos",
@@ -367,7 +367,7 @@ window.CATALOGO = {
   {
    "id": "brincos-prata-niflettes",
    "nome": "Niflettes",
-   "descricao": "Prata 925 Argolinha com Ponto de Luz",
+   "descricao": "Ponto de luz com cristal quadrado em quatro garras, em prata 925.",
    "preco": 299.0,
    "img": "imagens/produtos/brincos/niflettes.webp",
    "categoria": "brincos",
@@ -377,7 +377,7 @@ window.CATALOGO = {
   {
    "id": "brincos-prata-pogne",
    "nome": "Pogne",
-   "descricao": "Prata 925 Gota com Detalhe Texturizado",
+   "descricao": "Ponto de luz pequeno de zircônia redonda em prata 925, leve para o dia a dia.",
    "preco": 1199.0,
    "img": "imagens/produtos/brincos/pogne.webp",
    "categoria": "brincos",
@@ -387,7 +387,7 @@ window.CATALOGO = {
   {
    "id": "brincos-prata-fiadone",
    "nome": "Fiadone",
-   "descricao": "Prata 925 com Zircônia Redonda 4mm",
+   "descricao": "Brinco pendente com cristal almofadado e halo de zircônias, em prata 925.",
    "preco": 495.0,
    "img": "imagens/produtos/brincos/fiadone.webp",
    "categoria": "brincos",
@@ -397,7 +397,7 @@ window.CATALOGO = {
   {
    "id": "brincos-prata-sable",
    "nome": "Sablé",
-   "descricao": "Ouro 18k com pedras cintilantes",
+   "descricao": "Brinco quadrado com halo de zircônias em prata 925, que combina com colar e pulseira da linha.",
    "preco": 1399.0,
    "img": "imagens/produtos/brincos/sable.webp",
    "categoria": "brincos",
@@ -407,7 +407,7 @@ window.CATALOGO = {
   {
    "id": "brincos-prata-rousquille",
    "nome": "Rousquille'",
-   "descricao": "Ouro 18k com design inspirado na natureza",
+   "descricao": "Brinco de pérola com contorno de zircônias, em prata 925.",
    "preco": 1399.0,
    "img": "imagens/produtos/brincos/rousquille.webp",
    "categoria": "brincos",
@@ -417,7 +417,7 @@ window.CATALOGO = {
   {
    "id": "brincos-prata-pompe-a-huile",
    "nome": "Pompe á huile",
-   "descricao": "Ouro 18k com safiras azuis",
+   "descricao": "Brinco clássico de pérola em prata 925, entregue em estojo.",
    "preco": 1799.0,
    "img": "imagens/produtos/brincos/pompe-a-huile.webp",
    "categoria": "brincos",
@@ -427,7 +427,7 @@ window.CATALOGO = {
   {
    "id": "brincos-prata-pets-de-nonne",
    "nome": "Pets de nonne",
-   "descricao": "Ouro 18k com rubis refinados",
+   "descricao": "Brinco longo de fio em prata 925 com pequena argola na ponta.",
    "preco": 2199.0,
    "img": "imagens/produtos/brincos/pets-de-nonne.webp",
    "categoria": "brincos",
@@ -437,7 +437,7 @@ window.CATALOGO = {
   {
    "id": "brincos-prata-craquelin",
    "nome": "Craquelin",
-   "descricao": "Ouro 18k com rubis refinados",
+   "descricao": "Brinco escultural de folhas em prata 925, que se movimenta ao andar.",
    "preco": 2199.0,
    "img": "imagens/produtos/brincos/craquelin.webp",
    "categoria": "brincos",
@@ -447,7 +447,7 @@ window.CATALOGO = {
   {
    "id": "brincos-dourado-montecaos",
    "nome": "Montécaos",
-   "descricao": "Dourado 18k Argola Clássica 18mm",
+   "descricao": "Argola lisa média em ouro 18k, com fecho de pressão.",
    "preco": 250.0,
    "img": "imagens/produtos/brincos/montecaos.webp",
    "categoria": "brincos",
@@ -457,7 +457,7 @@ window.CATALOGO = {
   {
    "id": "brincos-dourado-pastis",
    "nome": "Pastis",
-   "descricao": "Dourado 18k Quadrado Liso Moderno",
+   "descricao": "Argola lisa encorpada em ouro 18k, de tubo arredondado.",
    "preco": 495.0,
    "img": "imagens/produtos/brincos/pastis.webp",
    "categoria": "brincos",
@@ -467,7 +467,7 @@ window.CATALOGO = {
   {
    "id": "brincos-dourado-bugnes",
    "nome": "Bugnes",
-   "descricao": "Dourado 18k com Pérola Natural Pequena",
+   "descricao": "Argola oval alongada em ouro 18k com fio torcido bicolor.",
    "preco": 360.0,
    "img": "imagens/produtos/brincos/bugnes.webp",
    "categoria": "brincos",
@@ -477,7 +477,7 @@ window.CATALOGO = {
   {
    "id": "brincos-dourado-nougat",
    "nome": "Nougat",
-   "descricao": "Dourado 18k Argola Texturizada 20mm",
+   "descricao": "Argola retangular em ouro 18k com detalhe torcido em ródio branco.",
    "preco": 199.0,
    "img": "imagens/produtos/brincos/nougat.webp",
    "categoria": "brincos",
@@ -487,7 +487,7 @@ window.CATALOGO = {
   {
    "id": "brincos-dourado-bourdaloue",
    "nome": "Bourdaloue",
-   "descricao": "Dourado 18k Redondo Fosco Minimalista",
+   "descricao": "Argola de gomos em ouro 18k, com relevo em leque.",
    "preco": 469.0,
    "img": "imagens/produtos/brincos/bourdaloue.webp",
    "categoria": "brincos",
@@ -497,7 +497,7 @@ window.CATALOGO = {
   {
    "id": "brincos-dourado-teurgoule",
    "nome": "Teurgoule",
-   "descricao": "Dourado 18k com Corrente Fina e Cristal Branco",
+   "descricao": "Argola pequena em forma de pétala, em ouro 18k texturizado.",
    "preco": 799.0,
    "img": "imagens/produtos/brincos/teurgoule.webp",
    "categoria": "brincos",
@@ -507,7 +507,7 @@ window.CATALOGO = {
   {
    "id": "brincos-dourado-calisson",
    "nome": "Calisson",
-   "descricao": "Dourado 18k Argola com Detalhe Torcidos",
+   "descricao": "Argola larga de gomos em ouro 18k, inspirada em conchas.",
    "preco": 2199.0,
    "img": "imagens/produtos/brincos/calisson.webp",
    "categoria": "brincos",
@@ -517,7 +517,7 @@ window.CATALOGO = {
   {
    "id": "brincos-dourado-dragee",
    "nome": "Dragée",
-   "descricao": "Dourado 18k com Zircônias Cravejadas",
+   "descricao": "Argola média de gomos em ouro 18k, mais leve e delicada.",
    "preco": 469.0,
    "img": "imagens/produtos/brincos/dragee.webp",
    "categoria": "brincos",
@@ -527,7 +527,7 @@ window.CATALOGO = {
   {
    "id": "brincos-dourado-perouges",
    "nome": "Pérouges",
-   "descricao": "Dourado 18k com Pêndulo Alongado",
+   "descricao": "Argola com faixa de malha trançada e anéis polidos, em ouro 18k.",
    "preco": 499.0,
    "img": "imagens/produtos/brincos/perouges.webp",
    "categoria": "brincos",
@@ -537,7 +537,7 @@ window.CATALOGO = {
   {
    "id": "brincos-dourado-croquant",
    "nome": "Croquant",
-   "descricao": "Dourado 18k com Ponto de Luz 4mm",
+   "descricao": "Meia-argola tripla em ouro 18k, que parece três brincos em um.",
    "preco": 495.0,
    "img": "imagens/produtos/brincos/croquant.webp",
    "categoria": "brincos",
@@ -547,7 +547,7 @@ window.CATALOGO = {
   {
    "id": "aneis-prata-agreable",
    "nome": "Agréable",
-   "descricao": "Prata 925 com zircônia cravejada, Solitário",
+   "descricao": "Anel liso em prata 925 com coração vazado e ponto de luz no centro.",
    "preco": 299.0,
    "img": "imagens/produtos/aneis/agreable.webp",
    "categoria": "aneis",
@@ -557,7 +557,7 @@ window.CATALOGO = {
   {
    "id": "aneis-prata-courageux",
    "nome": "Courageux",
-   "descricao": "Prata 925 com detalhe em Ouro 18k",
+   "descricao": "Aliança lisa em prata 925 com ponto de luz; combina com o solitário da linha.",
    "preco": 495.0,
    "img": "imagens/produtos/aneis/courageux.webp",
    "categoria": "aneis",
@@ -567,7 +567,7 @@ window.CATALOGO = {
   {
    "id": "aneis-prata-energique",
    "nome": "Énergique",
-   "descricao": "Prata 925 Corrente Clássica",
+   "descricao": "Anel aberto em prata 925 com coração e zircônias, ajustável ao dedo.",
    "preco": 999.0,
    "img": "imagens/produtos/aneis/energique.webp",
    "categoria": "aneis",
@@ -577,7 +577,7 @@ window.CATALOGO = {
   {
    "id": "aneis-prata-fabuleux",
    "nome": "Fabuleux",
-   "descricao": "Prata 925 Pingente Estelar com zircônias",
+   "descricao": "Solitário clássico de seis garras em prata 925 com zircônia redonda.",
    "preco": 1199.0,
    "img": "imagens/produtos/aneis/fabuleux.webp",
    "categoria": "aneis",
@@ -587,7 +587,7 @@ window.CATALOGO = {
   {
    "id": "aneis-prata-fidele",
    "nome": "Fidèle",
-   "descricao": "Prata 925 com design inspirado na natureza",
+   "descricao": "Anel largo em prata 925 com zircônia central em moldura quadrada.",
    "preco": 1399.0,
    "img": "imagens/produtos/aneis/fidele.webp",
    "categoria": "aneis",
@@ -597,7 +597,7 @@ window.CATALOGO = {
   {
    "id": "aneis-prata-honnete",
    "nome": "Honnête",
-   "descricao": "Prata 925 com safiras azuis",
+   "descricao": "Anel em prata 925 de faixas frisadas, com uma zircônia no topo.",
    "preco": 1799.0,
    "img": "imagens/produtos/aneis/honnete.webp",
    "categoria": "aneis",
@@ -607,7 +607,7 @@ window.CATALOGO = {
   {
    "id": "aneis-prata-ouvert",
    "nome": "Ouvert",
-   "descricao": "Prata 925 Elegância Real com rubis",
+   "descricao": "Solitário em prata 925 com aro cravejado de pequenas zircônias.",
    "preco": 2199.0,
    "img": "imagens/produtos/aneis/ouvert.webp",
    "categoria": "aneis",
@@ -617,7 +617,7 @@ window.CATALOGO = {
   {
    "id": "aneis-prata-passionne",
    "nome": "Passionné",
-   "descricao": "Prata 925 com pedras cintilantes",
+   "descricao": "Solitário em prata 925 com ombros cravejados.",
    "preco": 1399.0,
    "img": "imagens/produtos/aneis/passionne.webp",
    "categoria": "aneis",
@@ -627,7 +627,7 @@ window.CATALOGO = {
   {
    "id": "aneis-prata-patient",
    "nome": "Patient",
-   "descricao": "Prata 925 com design inspirado na natureza",
+   "descricao": "Anel tiara em prata 925 cravejado de zircônias, em forma de coroa.",
    "preco": 1399.0,
    "img": "imagens/produtos/aneis/patient.webp",
    "categoria": "aneis",
@@ -637,7 +637,7 @@ window.CATALOGO = {
   {
    "id": "aneis-prata-polie",
    "nome": "Polie",
-   "descricao": "Prata 925 com safiras azuis",
+   "descricao": "Meia-aliança em prata 925 com duas fileiras de zircônias.",
    "preco": 1799.0,
    "img": "imagens/produtos/aneis/polie.webp",
    "categoria": "aneis",
@@ -647,7 +647,7 @@ window.CATALOGO = {
   {
    "id": "aneis-prata-superbe",
    "nome": "Superbe",
-   "descricao": "Prata 925 com rubis refinados",
+   "descricao": "Aliança em prata 925 com arabescos vazados em toda a volta.",
    "preco": 2199.0,
    "img": "imagens/produtos/aneis/superbe.webp",
    "categoria": "aneis",
@@ -657,7 +657,7 @@ window.CATALOGO = {
   {
    "id": "aneis-prata-travailleur",
    "nome": "Travailleur",
-   "descricao": "Prata 925 com pedras cintilantes",
+   "descricao": "Aliança larga em prata 925 com fileira de zircônias quadradas.",
    "preco": 1399.0,
    "img": "imagens/produtos/aneis/travailleur.webp",
    "categoria": "aneis",
@@ -667,7 +667,7 @@ window.CATALOGO = {
   {
    "id": "aneis-dourado-bonne",
    "nome": "Bonne",
-   "descricao": "Ouro 18k com diamantes incrustados",
+   "descricao": "Anel aberto em ouro 18k com dois pontos de luz e aro cravejado.",
    "preco": 299.0,
    "img": "imagens/produtos/aneis/bonne.webp",
    "categoria": "aneis",
@@ -677,7 +677,7 @@ window.CATALOGO = {
   {
    "id": "aneis-dourado-calme",
    "nome": "Calme",
-   "descricao": "Ouro 18k com pérolas naturais",
+   "descricao": "Anel toi et moi em ouro 18k: duas zircônias com halo, uma de cada lado.",
    "preco": 495.0,
    "img": "imagens/produtos/aneis/calme.webp",
    "categoria": "aneis",
@@ -687,7 +687,7 @@ window.CATALOGO = {
   {
    "id": "aneis-dourado-chaleureux",
    "nome": "Chaleureux",
-   "descricao": "Ouro 18k puro e atemporal",
+   "descricao": "Anel aberto em ouro 18k com duas pedras redondas em halo e aro trabalhado.",
    "preco": 999.0,
    "img": "imagens/produtos/aneis/chaleureux.webp",
    "categoria": "aneis",
@@ -697,7 +697,7 @@ window.CATALOGO = {
   {
    "id": "aneis-dourado-creatif",
    "nome": "Créatif",
-   "descricao": "Ouro 18k com zircônias",
+   "descricao": "Aro fino em ouro 18k com fileira de bolinhas, para usar empilhado.",
    "preco": 1199.0,
    "img": "imagens/produtos/aneis/creatif.webp",
    "categoria": "aneis",
@@ -707,7 +707,7 @@ window.CATALOGO = {
   {
    "id": "aneis-dourado-drole",
    "nome": "Drôle",
-   "descricao": "Ouro 18k com design inspirado na natureza",
+   "descricao": "Anel delicado em ouro 18k com três pedras retangulares em moldura.",
    "preco": 1399.0,
    "img": "imagens/produtos/aneis/drole.webp",
    "categoria": "aneis",
@@ -717,7 +717,7 @@ window.CATALOGO = {
   {
    "id": "aneis-dourado-dynamique",
    "nome": "Dynamique",
-   "descricao": "Ouro 18k com safiras azuis",
+   "descricao": "Anel fino em ouro 18k com pedras baguete em sequência.",
    "preco": 1799.0,
    "img": "imagens/produtos/aneis/dynamique.webp",
    "categoria": "aneis",
@@ -727,7 +727,7 @@ window.CATALOGO = {
   {
    "id": "aneis-dourado-gentille",
    "nome": "Gentille",
-   "descricao": "Ouro 18k com rubis refinados",
+   "descricao": "Anel em ouro 18k com quatro pedras baguete e aro de bolinhas.",
    "preco": 2199.0,
    "img": "imagens/produtos/aneis/gentille.webp",
    "categoria": "aneis",
@@ -737,7 +737,7 @@ window.CATALOGO = {
   {
    "id": "aneis-dourado-heureuse",
    "nome": "Heureuse",
-   "descricao": "Ouro 18k com pedras cintilantes",
+   "descricao": "Anel minimalista em ouro 18k com três baguetes, fino e leve.",
    "preco": 1399.0,
    "img": "imagens/produtos/aneis/heureuse.webp",
    "categoria": "aneis",
@@ -747,7 +747,7 @@ window.CATALOGO = {
   {
    "id": "aneis-dourado-joyeuse",
    "nome": "Joyeuse",
-   "descricao": "Ouro 18k com design inspirado na natureza",
+   "descricao": "Anel em ouro rosé 18k de dois aros: um rendado e outro cravejado.",
    "preco": 1399.0,
    "img": "imagens/produtos/aneis/joyeuse.webp",
    "categoria": "aneis",
@@ -757,7 +757,7 @@ window.CATALOGO = {
   {
    "id": "aneis-dourado-loyal",
    "nome": "Loyal",
-   "descricao": "Ouro 18k com safiras azuis",
+   "descricao": "Aliança reta em ouro 18k com uma zircônia embutida.",
    "preco": 1799.0,
    "img": "imagens/produtos/aneis/loyal.webp",
    "categoria": "aneis",
@@ -767,7 +767,7 @@ window.CATALOGO = {
   {
    "id": "aneis-dourado-serieux",
    "nome": "Sérieux",
-   "descricao": "Ouro 18k com rubis refinados",
+   "descricao": "Aliança anatômica em ouro 18k com faixa acetinada e bordas polidas.",
    "preco": 2199.0,
    "img": "imagens/produtos/aneis/serieux.webp",
    "categoria": "aneis",
@@ -777,7 +777,7 @@ window.CATALOGO = {
   {
    "id": "aneis-dourado-sympathique",
    "nome": "Sympathique",
-   "descricao": "Ouro 18k com pedras cintilantes",
+   "descricao": "Aro fino em ouro 18k com textura de cordão, para combinar com anéis de pedra.",
    "preco": 1399.0,
    "img": "imagens/produtos/aneis/sympathique.webp",
    "categoria": "aneis",
@@ -787,7 +787,7 @@ window.CATALOGO = {
   {
    "id": "relogios-prata-emerveillement",
    "nome": "Émerveillement",
-   "descricao": "Aço Inox Escovado, Clássico.",
+   "descricao": "Cronógrafo em aço com mostrador branco, calendário e pulseira de couro preto.",
    "preco": 799.0,
    "img": "imagens/produtos/relogios/emerveillement.webp",
    "categoria": "relogios",
@@ -797,7 +797,7 @@ window.CATALOGO = {
   {
    "id": "relogios-prata-espoir",
    "nome": "Espoir",
-   "descricao": "Aço Inox com Detalhes em Safira.",
+   "descricao": "Cronógrafo de mostrador marfim em aço, com calendário e pulseira de couro marrom.",
    "preco": 1199.0,
    "img": "imagens/produtos/relogios/espoir.webp",
    "categoria": "relogios",
@@ -807,7 +807,7 @@ window.CATALOGO = {
   {
    "id": "relogios-prata-frisson",
    "nome": "Frisson",
-   "descricao": "Cronógrafo Funcional Prata.",
+   "descricao": "Cronógrafo de mostrador azul-marinho com algarismos romanos e pulseira de aço.",
    "preco": 1490.0,
    "img": "imagens/produtos/relogios/frisson.webp",
    "categoria": "relogios",
@@ -817,7 +817,7 @@ window.CATALOGO = {
   {
    "id": "relogios-prata-ivresse",
    "nome": "Ivresse",
-   "descricao": "Design Esportivo em Titânio Polido.",
+   "descricao": "Relógio de mostrador preto minimalista, caixa e pulseira de elos em aço.",
    "preco": 1899.0,
    "img": "imagens/produtos/relogios/ivresse.webp",
    "categoria": "relogios",
@@ -827,7 +827,7 @@ window.CATALOGO = {
   {
    "id": "relogios-prata-mystere",
    "nome": "Mystère",
-   "descricao": "Pulseira Mesh Minimalista.",
+   "descricao": "Relógio feminino em aço com mostrador madrepérola e pulseira de malha milanesa.",
    "preco": 650.0,
    "img": "imagens/produtos/relogios/mystere.webp",
    "categoria": "relogios",
@@ -837,7 +837,7 @@ window.CATALOGO = {
   {
    "id": "relogios-prata-nostalgie",
    "nome": "Nostalgie",
-   "descricao": "Mostrador Preto com Marcadores em Prata.",
+   "descricao": "Cronógrafo de mostrador azul com caixa bicolor e pulseira de aço.",
    "preco": 950.0,
    "img": "imagens/produtos/relogios/nostalgie.webp",
    "categoria": "relogios",
@@ -847,7 +847,7 @@ window.CATALOGO = {
   {
    "id": "relogios-prata-passion",
    "nome": "Passion",
-   "descricao": "Fino e Elegante com Borda Slim.",
+   "descricao": "Relógio em aço com mostrador branco e pulseira de elos.",
    "preco": 880.0,
    "img": "imagens/produtos/relogios/passion.webp",
    "categoria": "relogios",
@@ -857,7 +857,7 @@ window.CATALOGO = {
   {
    "id": "relogios-prata-plaisir",
    "nome": "Plaisir",
-   "descricao": "Aço Inox com Indicador de Data.",
+   "descricao": "Relógio de mostrador azul degradê, vidro de safira e pulseira milanesa.",
    "preco": 1250.0,
    "img": "imagens/produtos/relogios/plaisir.webp",
    "categoria": "relogios",
@@ -867,7 +867,7 @@ window.CATALOGO = {
   {
    "id": "relogios-prata-reverie",
    "nome": "Rêverie",
-   "descricao": "Design Quadrado Retrô.",
+   "descricao": "Relógio delicado de caixa pequena em aço, com pulseira milanesa.",
    "preco": 1050.0,
    "img": "imagens/produtos/relogios/reverie.webp",
    "categoria": "relogios",
@@ -877,7 +877,7 @@ window.CATALOGO = {
   {
    "id": "relogios-prata-serenite",
    "nome": "Sérénité",
-   "descricao": "Pulseira Metálica Grossa.",
+   "descricao": "Relógio de bolso em aço com tampa trabalhada e corrente.",
    "preco": 1320.0,
    "img": "imagens/produtos/relogios/serenite.webp",
    "categoria": "relogios",
@@ -887,7 +887,7 @@ window.CATALOGO = {
   {
    "id": "relogios-prata-tendresse",
    "nome": "Tendresse",
-   "descricao": "Edição Especial Limitada.",
+   "descricao": "Relógio de mostrador branco limpo, caixa em aço e pulseira de couro preto.",
    "preco": 2999.0,
    "img": "imagens/produtos/relogios/tendresse.webp",
    "categoria": "relogios",
@@ -897,7 +897,7 @@ window.CATALOGO = {
   {
    "id": "relogios-prata-tristesse",
    "nome": "Tristesse",
-   "descricao": "Modelo Ultra Slim.",
+   "descricao": "Relógio fino de mostrador branco com pulseira milanesa em aço.",
    "preco": 780.0,
    "img": "imagens/produtos/relogios/tristesse.webp",
    "categoria": "relogios",
@@ -907,7 +907,7 @@ window.CATALOGO = {
   {
    "id": "relogios-dourado-admiration",
    "nome": "Admiration",
-   "descricao": "Banhado a Ouro 18k, Detalhes em Zircônia.",
+   "descricao": "Relógio automático de caixa dourada, algarismos romanos e pulseira de couro preto.",
    "preco": 899.0,
    "img": "imagens/produtos/relogios/admiration.webp",
    "categoria": "relogios",
@@ -917,7 +917,7 @@ window.CATALOGO = {
   {
    "id": "relogios-dourado-amour",
    "nome": "Amour",
-   "descricao": "Pulseira em Aço Dourado Polido.",
+   "descricao": "Relógio de caixa rosé com mostrador branco e pulseira de couro rosa.",
    "preco": 1050.0,
    "img": "imagens/produtos/relogios/amour.webp",
    "categoria": "relogios",
@@ -927,7 +927,7 @@ window.CATALOGO = {
   {
    "id": "relogios-dourado-charme",
    "nome": "Charme",
-   "descricao": "Design Slim com Mostrador Pérola.",
+   "descricao": "Relógio de caixa rosé, mostrador branco e pulseira de couro rosa-claro.",
    "preco": 1390.0,
    "img": "imagens/produtos/relogios/charme.webp",
    "categoria": "relogios",
@@ -937,7 +937,7 @@ window.CATALOGO = {
   {
    "id": "relogios-dourado-confidence",
    "nome": "Confidence",
-   "descricao": "Caixa Quadrada Retrô.",
+   "descricao": "Relógio retangular dourado com pulseira de elos banhada a ouro.",
    "preco": 999.0,
    "img": "imagens/produtos/relogios/confidence.webp",
    "categoria": "relogios",
@@ -947,7 +947,7 @@ window.CATALOGO = {
   {
    "id": "relogios-dourado-douceur",
    "nome": "Douceur",
-   "descricao": "Ouro Rosa com Pulseira de Couro.",
+   "descricao": "Relógio de mostrador amplo, caixa rosé e pulseira de couro rosa.",
    "preco": 1150.0,
    "img": "imagens/produtos/relogios/douceur.webp",
    "categoria": "relogios",
@@ -957,7 +957,7 @@ window.CATALOGO = {
   {
    "id": "relogios-dourado-elegance",
    "nome": "Élégance",
-   "descricao": "Clássico com Borda Cravejada.",
+   "descricao": "Cronógrafo dourado com mostrador texturizado, alarme e pulseira de elos.",
    "preco": 1699.0,
    "img": "imagens/produtos/relogios/elegance.webp",
    "categoria": "relogios",
@@ -967,7 +967,7 @@ window.CATALOGO = {
   {
    "id": "relogios-dourado-felicite",
    "nome": "Félicité",
-   "descricao": "Minimalista com Fundo Escuro.",
+   "descricao": "Relógio de bolso de caixa dourada, com tampa dupla e mostrador romano.",
    "preco": 750.0,
    "img": "imagens/produtos/relogios/felicite.webp",
    "categoria": "relogios",
@@ -977,7 +977,7 @@ window.CATALOGO = {
   {
    "id": "relogios-dourado-grace",
    "nome": "Grace",
-   "descricao": "Mostrador de Madre-Pérola.",
+   "descricao": "Relógio clássico de caixa dourada, mostrador creme e pulseira de couro preto.",
    "preco": 1450.0,
    "img": "imagens/produtos/relogios/grace.webp",
    "categoria": "relogios",
@@ -987,7 +987,7 @@ window.CATALOGO = {
   {
    "id": "relogios-dourado-joie",
    "nome": "Joie",
-   "descricao": "Retangular e Sofisticado.",
+   "descricao": "Relógio de caixa dourada com mostrador branco e pulseira de couro nude.",
    "preco": 1099.0,
    "img": "imagens/produtos/relogios/joie.webp",
    "categoria": "relogios",
@@ -997,7 +997,7 @@ window.CATALOGO = {
   {
    "id": "relogios-dourado-legerete",
    "nome": "Légéreté",
-   "descricao": "Luxo com Diamantes na Borda.",
+   "descricao": "Relógio de caixa octogonal dourada, mostrador preto e pulseira de couro.",
    "preco": 2599.0,
    "img": "imagens/produtos/relogios/legerete.webp",
    "categoria": "relogios",
@@ -1007,7 +1007,7 @@ window.CATALOGO = {
   {
    "id": "relogios-dourado-relorelogio",
    "nome": "Relorelogio",
-   "descricao": "Edição Especial Limitada.",
+   "descricao": "Cronógrafo de caixa larga com algarismo romano e subdiais azuis.",
    "preco": 3199.0,
    "img": "imagens/produtos/relogios/relorelogio.webp",
    "categoria": "relogios",
@@ -1017,7 +1017,7 @@ window.CATALOGO = {
   {
    "id": "relogios-dourado-volupte",
    "nome": "Volupté",
-   "descricao": "Clássico com Cronógrafo Dourado.",
+   "descricao": "Relógio de mostrador preto, caixa rosé e pulseira de couro marrom.",
    "preco": 1599.0,
    "img": "imagens/produtos/relogios/volupte.webp",
    "categoria": "relogios",
@@ -1027,7 +1027,7 @@ window.CATALOGO = {
   {
    "id": "braceletes-prata-amaryllis-declat",
    "nome": "Amaryllis dÉclat",
-   "descricao": "Prata 925 com Banho de Ródio, Cravejado em Zircônia.",
+   "descricao": "Pulseira riviera em prata 925, com zircônias em toda a volta.",
    "preco": 780.0,
    "img": "imagens/produtos/braceletes/amaryllis-declat.webp",
    "categoria": "braceletes",
@@ -1037,7 +1037,7 @@ window.CATALOGO = {
   {
    "id": "braceletes-prata-azalee-rose",
    "nome": "Azalée Rose",
-   "descricao": "Prata 925 com Acabamento Polido e Liso.",
+   "descricao": "Trio de braceletes finos em prata 925, com olho grego e pingentes.",
    "preco": 450.0,
    "img": "imagens/produtos/braceletes/azalee-rose.webp",
    "categoria": "braceletes",
@@ -1047,7 +1047,7 @@ window.CATALOGO = {
   {
    "id": "braceletes-prata-camomille-douce",
    "nome": "Camomille Douce",
-   "descricao": "Prata Maciça 950, Design Ergonômico.",
+   "descricao": "Pulseira grumet cravejada em prata 925, com fecho de caixa.",
    "preco": 1120.0,
    "img": "imagens/produtos/braceletes/camomille-douce.webp",
    "categoria": "braceletes",
@@ -1057,7 +1057,7 @@ window.CATALOGO = {
   {
    "id": "braceletes-prata-coquelicot-lumiere",
    "nome": "Coquelicot Lumière",
-   "descricao": "Prata 925, Elos Interligados.",
+   "descricao": "Bracelete aberto em prata 925 com relevo de escamas e detalhe dourado.",
    "preco": 699.0,
    "img": "imagens/produtos/braceletes/coquelicot-lumiere.webp",
    "categoria": "braceletes",
@@ -1067,7 +1067,7 @@ window.CATALOGO = {
   {
    "id": "braceletes-prata-fleur-de-cristal",
    "nome": "Fleur de Cristal",
-   "descricao": "Prata 925, Design Ondulado Inspirado em Serpentes.",
+   "descricao": "Bracelete aberto em prata 925 com duas esferas cravejadas de zircônias.",
    "preco": 945.0,
    "img": "imagens/produtos/braceletes/fleur-de-cristal.webp",
    "categoria": "braceletes",
@@ -1077,7 +1077,7 @@ window.CATALOGO = {
   {
    "id": "braceletes-prata-fleur-de-reverie",
    "nome": "Fleur de Rêverie",
-   "descricao": "Prata Pura, Modelo Trançado Fino.",
+   "descricao": "Bracelete rígido em prata 925 envelhecida, com relevo de escamas.",
    "preco": 550.0,
    "img": "imagens/produtos/braceletes/fleur-de-reverie.webp",
    "categoria": "braceletes",
@@ -1087,7 +1087,7 @@ window.CATALOGO = {
   {
    "id": "braceletes-prata-fleur-de-soleil",
    "nome": "Fleur de Soleil",
-   "descricao": "Prata Pura, Modelo Trançado Fino.",
+   "descricao": "Pulseira grumet larga cravejada de zircônias, em prata 925.",
    "preco": 550.0,
    "img": "imagens/produtos/braceletes/fleur-de-soleil.webp",
    "categoria": "braceletes",
@@ -1097,7 +1097,7 @@ window.CATALOGO = {
   {
    "id": "braceletes-prata-fleur-sauvage",
    "nome": "Fleur Sauvage",
-   "descricao": "Prata Pura, Modelo Trançado Fino.",
+   "descricao": "Pulseira tennis fina em prata 925, com zircônias delicadas.",
    "preco": 550.0,
    "img": "imagens/produtos/braceletes/fleur-sauvage.webp",
    "categoria": "braceletes",
@@ -1107,7 +1107,7 @@ window.CATALOGO = {
   {
    "id": "braceletes-prata-gardenia-blanche",
    "nome": "Gardénia Blanche",
-   "descricao": "Prata Maciça, com Textura Diamantada.",
+   "descricao": "Bracelete rígido em prata 925 com relevo trabalhado e acabamento envelhecido.",
    "preco": 1490.0,
    "img": "imagens/produtos/braceletes/gardenia-blanche.webp",
    "categoria": "braceletes",
@@ -1117,7 +1117,7 @@ window.CATALOGO = {
   {
    "id": "braceletes-prata-iris-doree",
    "nome": "Iris Dorée",
-   "descricao": "Design de Coroa em Miniatura em Prata.",
+   "descricao": "Pulseira de corrente de elos em prata 925, com fecho delicado.",
    "preco": 999.0,
    "img": "imagens/produtos/braceletes/iris-doree.webp",
    "categoria": "braceletes",
@@ -1127,7 +1127,7 @@ window.CATALOGO = {
   {
    "id": "braceletes-prata-lotus-eternel",
    "nome": "Lotus Éternel",
-   "descricao": "Corrente Fina com Pingente de Ponto de Luz.",
+   "descricao": "Bracelete fino em prata 925 escurecida, discreto para o dia a dia.",
    "preco": 399.0,
    "img": "imagens/produtos/braceletes/lotus-eternel.webp",
    "categoria": "braceletes",
@@ -1137,7 +1137,7 @@ window.CATALOGO = {
   {
    "id": "braceletes-prata-muguet-damour",
    "nome": "Muguet dAmour",
-   "descricao": "Dois Fios de Prata 925 Torcidos.",
+   "descricao": "Pulseira de elos em prata 925 com medalhas vazadas e detalhes rosé.",
    "preco": 720.0,
    "img": "imagens/produtos/braceletes/muguet-damour.webp",
    "categoria": "braceletes",
@@ -1147,7 +1147,7 @@ window.CATALOGO = {
   {
    "id": "braceletes-dourado-camelia-parisienne",
    "nome": "Camélia Parisienne",
-   "descricao": "Ouro 18k, Design Fino e Rígido.",
+   "descricao": "Pulseira riviera fina em ouro 18k, com pontos de luz em sequência.",
    "preco": 1890.0,
    "img": "imagens/produtos/braceletes/camelia-parisienne.webp",
    "categoria": "braceletes",
@@ -1157,7 +1157,7 @@ window.CATALOGO = {
   {
    "id": "braceletes-dourado-dahlia-damour",
    "nome": "Dahlia dAmour",
-   "descricao": "Ouro 18k com Zircônias Cravejadas.",
+   "descricao": "Pulseira de bolinhas em ouro 18k, com fecho ajustável.",
    "preco": 2550.0,
    "img": "imagens/produtos/braceletes/dahlia-damour.webp",
    "categoria": "braceletes",
@@ -1167,7 +1167,7 @@ window.CATALOGO = {
   {
    "id": "braceletes-dourado-fleur-de-lune",
    "nome": "Fleur de Lune",
-   "descricao": "Banhado a Ouro, com Zircônias em todo o aro.",
+   "descricao": "Pulseira de malha trançada larga em ouro 18k, macia no pulso.",
    "preco": 990.0,
    "img": "imagens/produtos/braceletes/fleur-de-lune.webp",
    "categoria": "braceletes",
@@ -1177,7 +1177,7 @@ window.CATALOGO = {
   {
    "id": "braceletes-dourado-jasmin-de-nuit",
    "nome": "Jasmin de Nuit",
-   "descricao": "Ouro 18k, Acabamento Espelhado.",
+   "descricao": "Pulseira de malha em ouro 18k com fecho de argola polida.",
    "preco": 1650.0,
    "img": "imagens/produtos/braceletes/jasmin-de-nuit.webp",
    "categoria": "braceletes",
@@ -1187,7 +1187,7 @@ window.CATALOGO = {
   {
    "id": "braceletes-dourado-lavande-etoilee",
    "nome": "Lavande Étoilée",
-   "descricao": "Ouro 18k, Malha Flexível.",
+   "descricao": "Bracelete rígido fino em ouro 18k com fileira de baguetes.",
    "preco": 2100.0,
    "img": "imagens/produtos/braceletes/lavande-etoilee.webp",
    "categoria": "braceletes",
@@ -1197,7 +1197,7 @@ window.CATALOGO = {
   {
    "id": "braceletes-dourado-lys-blanc",
    "nome": "Lys Blanc",
-   "descricao": "Ouro 18k, Design Minimalista.",
+   "descricao": "Bracelete de malha em ouro 18k com ponto de luz central.",
    "preco": 1450.0,
    "img": "imagens/produtos/braceletes/lys-blanc.webp",
    "categoria": "braceletes",
@@ -1207,7 +1207,7 @@ window.CATALOGO = {
   {
    "id": "braceletes-dourado-magnolia-de-reve",
    "nome": "Magnolia de Rêve",
-   "descricao": "Ouro 18k, Fecho Esculpido.",
+   "descricao": "Bracelete rígido em ouro 18k com textura de colmeia.",
    "preco": 2900.0,
    "img": "imagens/produtos/braceletes/magnolia-de-reve.webp",
    "categoria": "braceletes",
@@ -1217,7 +1217,7 @@ window.CATALOGO = {
   {
    "id": "braceletes-dourado-pivoine-lumiere",
    "nome": "Pivoine Lumière",
-   "descricao": "Ouro 18k com Safiras Azuis.",
+   "descricao": "Bracelete rígido cravejado em ouro 18k, com zircônia em destaque.",
    "preco": 3800.0,
    "img": "imagens/produtos/braceletes/pivoine-lumiere.webp",
    "categoria": "braceletes",
@@ -1227,7 +1227,7 @@ window.CATALOGO = {
   {
    "id": "braceletes-dourado-orchidee",
    "nome": "Orchidée",
-   "descricao": "Ouro 18k, Efeito Trançado.",
+   "descricao": "Bracelete aberto em ouro 18k com fileira de zircônias.",
    "preco": 1990.0,
    "img": "imagens/produtos/braceletes/orchidee.webp",
    "categoria": "braceletes",
@@ -1237,7 +1237,7 @@ window.CATALOGO = {
   {
    "id": "braceletes-dourado-rose-d-or",
    "nome": "Rose d Or",
-   "descricao": "Ouro 18k, Detalhes Filigrana.",
+   "descricao": "Bracelete fino bicolor com fileira de pontos de luz.",
    "preco": 2350.0,
    "img": "imagens/produtos/braceletes/rose-d-or.webp",
    "categoria": "braceletes",
@@ -1247,7 +1247,7 @@ window.CATALOGO = {
   {
    "id": "braceletes-dourado-tulipe-argentee",
    "nome": "Tulipe Argentée",
-   "descricao": "Ouro 18k, Fios Cruzados com Zircônia.",
+   "descricao": "Pulseira de malha cordão em ouro 18k, leve e flexível.",
    "preco": 1790.0,
    "img": "imagens/produtos/braceletes/tulipe-argentee.webp",
    "categoria": "braceletes",
@@ -1257,7 +1257,7 @@ window.CATALOGO = {
   {
    "id": "braceletes-dourado-violette-douce",
    "nome": "Violette Douce",
-   "descricao": "Ouro 18k, com Pingentes Estelares.",
+   "descricao": "Pulseira de malha em ouro 18k com fecho de boia.",
    "preco": 1599.0,
    "img": "imagens/produtos/braceletes/violette-douce.webp",
    "categoria": "braceletes",
