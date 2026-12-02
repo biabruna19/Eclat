@@ -81,7 +81,10 @@
     const statusSite = (s) => s.toLowerCase();
     const statusApi = (s) => s.toUpperCase();
     const ler = (k, padrao) => { try { return JSON.parse(localStorage.getItem(k)) ?? padrao; } catch (e) { return padrao; } };
-    const gravar = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+    // se a sincronização demorou demais e a página já abriu em modo demonstração,
+    // a resposta que chegar atrasada não pode sobrescrever nada
+    let cancelada = false;
+    const gravar = (k, v) => { if (!cancelada) localStorage.setItem(k, JSON.stringify(v)); };
 
     const produtoDaApi = (p) => ({ id: p.id, nome: p.nome, descricao: p.descricao, preco: reais(p.precoCentavos), img: p.img, categoria: p.categoria, linha: p.linha, estoque: p.estoque });
 
@@ -177,18 +180,24 @@
         }
     }
 
+    // No plano gratuito do Render a API "dorme" e leva cerca de 1 minuto para acordar.
+    // Se não responder a tempo, a página abre em modo demonstração; a requisição
+    // continua e acorda o servidor para as próximas páginas.
+    const LIMITE_MS = 10000;
+    const tempoEsgotado = () => new Promise((_, falha) => setTimeout(() => falha(new ErroApi(0, 'tempo')), LIMITE_MS));
     const pronto = ativa
-        ? sincronizar().catch((e) => {
-            // API fora do ar: segue em modo demonstração nesta visita
-            console.warn('API indisponível, usando o modo demonstração.', e);
+        ? Promise.race([sincronizar(), tempoEsgotado()]).catch((e) => {
+            console.warn('API indisponível, usando o modo demonstração nesta visita.', e);
+            cancelada = true;
             ativa = false;
             window.EclatApi.falhou = true;
+            window.EclatApi.motivo = e.message === 'tempo' ? 'lenta' : 'fora';
         })
         : Promise.resolve();
 
     window.EclatApi = {
         get ativa() { return ativa; },
-        url, pronto, falhou: false, req, ErroApi,
+        url, pronto, falhou: false, motivo: null, req, ErroApi,
         produtoDaApi, pedidoDaApi, pedidoParaApi, usuarioDaApi, guardarSessao, encerrarSessao, reais, centavos, statusApi,
     };
 })();
