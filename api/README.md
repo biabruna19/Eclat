@@ -39,7 +39,7 @@ npm run dev                   # liga a API recarregando a cada mudança
 
 ## Publicando
 
-O repositório já tem tudo para publicar de graça no **Render** (API) com banco no **Neon** (`render.yaml` na raiz). O passo a passo está em [PUBLICAR.md](PUBLICAR.md).
+O repositório já tem tudo para publicar de graça no **Render**: o `render.yaml` (na raiz) cria a API e o banco PostgreSQL juntos, sem copiar nenhum endereço. O passo a passo está em [PUBLICAR.md](PUBLICAR.md).
 
 ## Ligando o site à API
 
