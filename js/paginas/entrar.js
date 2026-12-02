@@ -2,7 +2,7 @@
  * Entrar e criar conta (demonstração). A versão anterior tinha só o visual:
  * o login não fazia nada e o cadastro mandava os dados por e-mail (FormSubmit).
  */
-(function () {
+Loja.quandoPronto(function () {
     const $ = (id) => document.getElementById(id);
     const url = new URLSearchParams(location.search);
     const admin = url.has('admin');
@@ -45,9 +45,13 @@
         let ok = erro('email', emailOk($('email').value) ? '' : 'Digite um e-mail válido.');
         ok = erro('senha', $('senha').value ? '' : 'Digite sua senha.') && ok;
         if (!ok) return document.querySelector('[aria-invalid="true"]').focus();
-        const r = Loja.entrar($('email').value, $('senha').value);
-        if (!r.ok) { erro(r.campo, r.msg); $(r.campo).focus(); return; }
-        location.href = r.admin ? `${Loja.RAIZ}admin/index.html` : (volta || 'conta.html');
+        const botao = e.submitter; if (botao) botao.disabled = true;
+        // no modo API a resposta chega depois (Promise); no modo demonstração, na hora
+        Promise.resolve(Loja.entrar($('email').value, $('senha').value)).then((r) => {
+            if (botao) botao.disabled = false;
+            if (!r.ok) { erro(r.campo, r.msg); $(r.campo).focus(); return; }
+            location.href = r.admin ? `${Loja.RAIZ}admin/index.html` : (volta || 'conta.html');
+        });
     });
 
     $('telefone').addEventListener('input', (e) => {
@@ -60,10 +64,13 @@
         ok = erro('emailNovo', emailOk($('emailNovo').value) ? '' : 'Digite um e-mail válido.') && ok;
         ok = erro('senhaNova', $('senhaNova').value.length >= 6 ? '' : 'A senha precisa ter pelo menos 6 caracteres.') && ok;
         if (!ok) return document.querySelector('#formCriar [aria-invalid="true"]').focus();
-        const r = Loja.cadastrar({ nome: $('nome').value, email: $('emailNovo').value, senha: $('senhaNova').value, telefone: $('telefone').value });
-        if (!r.ok) { erro('emailNovo', r.msg); $('emailNovo').focus(); return; }
-        location.href = volta || 'conta.html';
+        const botao = e.submitter; if (botao) botao.disabled = true;
+        Promise.resolve(Loja.cadastrar({ nome: $('nome').value, email: $('emailNovo').value, senha: $('senhaNova').value, telefone: $('telefone').value })).then((r) => {
+            if (botao) botao.disabled = false;
+            if (!r.ok) { erro('emailNovo', r.msg); $('emailNovo').focus(); return; }
+            location.href = volta || 'conta.html';
+        });
     });
 
     if (url.get('aba') === 'criar') aba('criar');
-})();
+});

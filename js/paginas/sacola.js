@@ -1,5 +1,5 @@
 /* Sacola: quantidades, cupom e frete. */
-(function () {
+Loja.quandoPronto(function () {
     const { icone, real, escapar } = Loja;
     const $ = (id) => document.getElementById(id);
     const cupomAtual = () => localStorage.getItem('eclat_cupom');
@@ -9,7 +9,7 @@
         const itens = Loja.sacola();
         const sub = Loja.subtotal(itens);
         const cupom = Loja.CUPONS[cupomAtual()];
-        const desconto = cupom && cupom.tipo === 'porcento' ? sub * cupom.valor / 100 : 0;
+        const desconto = cupom && cupom.tipo === 'porcento' ? Loja.centavos(sub * cupom.valor / 100) : 0;
         const f = Loja.frete(localStorage.getItem('eclat_cep'), sub);
         let frete = f ? f.opcoes[0].preco : null;
         if (cupom && cupom.tipo === 'frete' && frete !== null) frete = 0;
@@ -117,4 +117,4 @@
     });
     Loja.aoMudar(desenhar);
     desenhar();
-})();
+});

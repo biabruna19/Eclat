@@ -1,5 +1,5 @@
 /* Painel administrativo: barra lateral, topo e proteção das páginas. */
-(function () {
+Loja.quandoPronto(function () {
     if (!Loja.ehAdmin()) { location.replace(`${Loja.RAIZ}entrar.html?admin=1`); return; }
     const { icone, CAT, ORDEM } = Loja;
     const pagina = document.body.dataset.admin;
@@ -46,6 +46,8 @@
         Loja.entrar(Loja.ADMIN.email, Loja.ADMIN.senha);
         location.reload();
     });
+    // no modo API os dados ficam no servidor: não há "restaurar exemplo" pelo navegador
+    if (Loja.modoApi()) document.getElementById('restaurar').hidden = true;
     Loja.aoMudar(() => { const el = document.getElementById('contPendentes'); if (el) el.textContent = pendentes() || ''; });
 
     // janelas (modais) do painel
@@ -68,4 +70,4 @@
         const f = e.target.closest('[data-fechar-janela]');
         if (f) Janela.fechar(f.closest('.janela').id);
     });
-})();
+});

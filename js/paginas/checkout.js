@@ -3,7 +3,7 @@
  * entrega, pagamento e confirmação. O pedido vai para "Minha conta" e
  * para o painel administrativo, e o estoque é atualizado.
  */
-(function () {
+Loja.quandoPronto(function () {
     const { icone, real, escapar } = Loja;
     const $ = (id) => document.getElementById(id);
     const area = $('area');
@@ -130,12 +130,13 @@
         const sub = Loja.subtotal(itens);
         const codigo = localStorage.getItem('eclat_cupom');
         const cupom = Loja.CUPONS[codigo];
-        const desconto = cupom && cupom.tipo === 'porcento' ? sub * cupom.valor / 100 : 0;
+        // cada desconto é arredondado para centavos, igual ao servidor
+        const desconto = cupom && cupom.tipo === 'porcento' ? Loja.centavos(sub * cupom.valor / 100) : 0;
         const f = Loja.frete($('cep')?.value, sub);
         const opcao = f ? f.opcoes.find(o => o.id === entrega()) || f.opcoes[0] : null;
         let frete = opcao ? opcao.preco : 0;
         if (cupom && cupom.tipo === 'frete' && opcao && opcao.id === 'normal') frete = 0;
-        const descontoPix = pagamento() === 'pix' ? (sub - desconto) * Loja.DESCONTO_PIX : 0;
+        const descontoPix = pagamento() === 'pix' ? Loja.centavos((sub - desconto) * Loja.DESCONTO_PIX) : 0;
         return { itens, sub, codigo: cupom ? codigo : null, desconto, descontoPix, frete, opcao, total: sub - desconto - descontoPix + frete };
     }
 
@@ -218,7 +219,9 @@
         const endereco = { cep: $('cep').value, rua: $('rua').value.trim(), numero: $('numero').value.trim(), complemento: $('complemento').value.trim(), bairro: $('bairro').value.trim(), cidade: $('cidade').value.trim(), uf: $('uf').value.trim().toUpperCase() };
         if ($('salvarEndereco').checked) Loja.atualizarUsuario({ endereco });
         const forma = pagamento();
-        const pedido = Loja.criarPedido({
+        const botao = e.submitter || document.querySelector('#formCheckout [type="submit"]');
+        if (botao) { botao.disabled = true; botao.dataset.texto = botao.innerHTML; botao.textContent = 'Enviando pedido…'; }
+        const resultado = Loja.criarPedido({
             cliente: u.nome, email: u.email,
             itens: t.itens.map(i => { const p = Loja.produto(i.id); return { id: p.id, nome: p.nome, preco: Loja.precoItem(i), img: p.img, qtd: i.qtd, ...(i.tamanho ? { tamanho: i.tamanho } : {}), ...(i.gravacao ? { gravacao: i.gravacao } : {}) }; }),
             presente: presente() ? { para: $('presentePara').value.trim(), mensagem: $('presenteMensagem').value.trim(), semPreco: $('presenteSemPreco').checked } : null,
@@ -227,9 +230,15 @@
             entrega: t.opcao.nome, prazo: t.opcao.dias, endereco,
             status: forma === 'cartao' ? 'aprovado' : 'aguardando',
         });
-        Loja.salvarSacola([]);
-        localStorage.removeItem('eclat_cupom');
-        confirmacao(pedido, forma);
+        // no modo API o servidor confere estoque e valores e devolve o pedido (Promise)
+        Promise.resolve(resultado).then((pedido) => {
+            Loja.salvarSacola([]);
+            localStorage.removeItem('eclat_cupom');
+            confirmacao(pedido, forma);
+        }).catch((erro) => {
+            if (botao) { botao.disabled = false; botao.innerHTML = botao.dataset.texto; }
+            Loja.aviso(`Não foi possível finalizar: ${erro.message}`, { icone: 'fechar', duracao: 8000 });
+        });
     }
 
     function confirmacao(p, forma) {
@@ -264,4 +273,4 @@
     if (!Loja.usuarioAtual()) semLogin();
     else if (!Loja.sacola().length) sacolaVazia();
     else formulario();
-})();
+});
