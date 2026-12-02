@@ -70,6 +70,20 @@ Também mudou:
 - as fotos dos braceletes não apareciam por causa de uma diferença entre maiúscula e minúscula no nome da pasta;
 - as imagens foram convertidas para WebP: de 58 MB para menos de 4 MB.
 
+## API (back-end)
+
+A pasta [`api/`](api/) tem o back-end da loja: uma API REST em **Node.js, TypeScript, Express e PostgreSQL (Prisma)**, com login por JWT, pedidos com baixa de estoque em transação, painel administrativo, 40 testes automatizados, documentação Swagger e Docker.
+
+Ela segue as mesmas regras do site (cupons, desconto no Pix, gravação, frete por região e fluxo de status), mas calculadas no servidor, onde ninguém consegue alterar o preço pelo navegador.
+
+```bash
+cd api
+docker compose up --build
+# API em http://localhost:3333 e documentação em http://localhost:3333/docs
+```
+
+Veja o [README da API](api/README.md) e o [guia que explica cada parte](api/GUIA.md).
+
 ## Rodando no computador
 
 ```bash
@@ -99,6 +113,7 @@ js/loja.js           sacola, favoritos, contas, pedidos, topo e rodapé
 js/paginas/          o script de cada página
 css/                 estilos da loja e do painel
 imagens/             fotos em WebP
+api/                 back-end: Node, TypeScript, Express e PostgreSQL
 ```
 
 ## Desenvolvido por

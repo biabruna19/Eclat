@@ -1,0 +1,8 @@
+# Só o que a imagem da API precisa: a pasta api/ e o catálogo
+*
+!api
+!js/catalogo.js
+api/node_modules
+api/dist
+api/src/generated
+api/.env

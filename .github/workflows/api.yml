@@ -1,0 +1,66 @@
+name: API (testes e Docker)
+
+# Roda quando a API ou o catálogo mudam
+on:
+  push:
+    branches: [main]
+    paths: ['api/**', 'js/catalogo.js', '.github/workflows/api.yml']
+  pull_request:
+    paths: ['api/**', 'js/catalogo.js', '.github/workflows/api.yml']
+  workflow_dispatch:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: eclat_teste
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 3s --health-timeout 3s --health-retries 20
+    defaults:
+      run:
+        working-directory: api
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/eclat_teste
+      DATABASE_URL_TESTE: postgresql://postgres:postgres@localhost:5432/eclat_teste
+      JWT_SEGREDO: segredo-do-ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - run: npm ci
+      - run: npx prisma generate
+      - name: Checagem de tipos
+        run: npm run typecheck
+      - name: Testes
+        run: npm test
+      - name: Build
+        run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Monta a imagem
+        run: docker build -f api/Dockerfile -t eclat-api .
+      - name: Sobe API + banco e confere a saúde
+        working-directory: api
+        run: |
+          docker compose up -d --build
+          for i in $(seq 1 30); do
+            if curl -fs http://localhost:3333/saude; then break; fi
+            sleep 2
+          done
+          curl -fs http://localhost:3333/saude
+          curl -fs "http://localhost:3333/produtos?porPagina=1" | grep -q aneis
+          docker compose logs api
+          docker compose down -v

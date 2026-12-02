@@ -1,0 +1,37 @@
+# Sobe a API e o banco PostgreSQL com um comando:
+#   docker compose up --build
+# API em http://localhost:3333 e documentação em http://localhost:3333/docs
+services:
+  banco:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: eclat
+    ports:
+      - "5432:5432"
+    volumes:
+      - dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d eclat"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: ..
+      dockerfile: api/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@banco:5432/eclat
+      JWT_SEGREDO: troque-este-segredo-em-producao
+      PORTA: 3333
+      ORIGENS_PERMITIDAS: https://biabruna19.github.io,http://localhost:5500,http://127.0.0.1:5500
+    ports:
+      - "3333:3333"
+    depends_on:
+      banco:
+        condition: service_healthy
+
+volumes:
+  dados:
