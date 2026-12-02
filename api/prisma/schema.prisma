@@ -1,0 +1,183 @@
+// Modelo do banco de dados da Éclat Joias.
+// Dinheiro é guardado em CENTAVOS (Int) para não ter erro de arredondamento:
+// R$ 499,90 vira 49990.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Papel {
+  CLIENTE
+  ADMIN
+}
+
+enum Linha {
+  PRATA
+  DOURADO
+}
+
+enum TipoCupom {
+  PORCENTO // desconto em % sobre o subtotal
+  FRETE // zera o frete da entrega padrão
+}
+
+enum StatusPedido {
+  AGUARDANDO // aguardando pagamento (Pix ou boleto)
+  APROVADO
+  SEPARACAO
+  ENVIADO
+  ENTREGUE
+  CANCELADO
+}
+
+enum FormaPagamento {
+  PIX
+  BOLETO
+  CARTAO
+}
+
+enum TipoEntrega {
+  NORMAL
+  EXPRESSA
+}
+
+model Usuario {
+  id        String     @id @default(uuid())
+  nome      String
+  email     String     @unique
+  senhaHash String
+  telefone  String?
+  papel     Papel      @default(CLIENTE)
+  criadoEm  DateTime   @default(now())
+  endereco  Endereco?
+  pedidos   Pedido[]
+  favoritos Favorito[]
+}
+
+model Endereco {
+  id          String  @id @default(uuid())
+  usuarioId   String  @unique
+  usuario     Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  cep         String
+  rua         String
+  numero      String
+  complemento String?
+  bairro      String
+  cidade      String
+  uf          String  @db.Char(2)
+}
+
+model Categoria {
+  slug     String    @id // ex.: "aneis"
+  nome     String // "Anéis"
+  singular String // "Anel"
+  colecoes Colecao[]
+  produtos Produto[]
+}
+
+model Colecao {
+  id            Int       @id @default(autoincrement())
+  categoriaSlug String
+  categoria     Categoria @relation(fields: [categoriaSlug], references: [slug])
+  linha         Linha
+  nome          String // ex.: "Riviera"
+  descricao     String
+
+  @@unique([categoriaSlug, linha])
+}
+
+model Produto {
+  id            String       @id // ex.: "aneis-dourado-calme"
+  nome          String
+  descricao     String
+  precoCentavos Int
+  img           String
+  categoriaSlug String
+  categoria     Categoria    @relation(fields: [categoriaSlug], references: [slug])
+  linha         Linha
+  estoque       Int          @default(0)
+  ativo         Boolean      @default(true)
+  criadoEm      DateTime     @default(now())
+  atualizadoEm  DateTime     @updatedAt
+  itens         ItemPedido[]
+  favoritos     Favorito[]
+
+  @@index([categoriaSlug, linha])
+}
+
+model Cupom {
+  codigo    String    @id // ex.: "ECLAT10"
+  tipo      TipoCupom
+  valor     Int // porcentagem (10 = 10%); ignorado no cupom de frete
+  descricao String
+  ativo     Boolean   @default(true)
+  pedidos   Pedido[]
+}
+
+model Pedido {
+  // O número que o cliente vê é "EC" + (10450 + id), ex.: EC10451
+  id                    Int               @id @default(autoincrement())
+  usuarioId             String
+  usuario               Usuario           @relation(fields: [usuarioId], references: [id])
+  status                StatusPedido
+  pagamento             FormaPagamento
+  parcelas              Int               @default(1)
+  entrega               TipoEntrega
+  prazoDias             Int
+  subtotalCentavos      Int
+  descontoCupomCentavos Int               @default(0)
+  descontoPixCentavos   Int               @default(0)
+  freteCentavos         Int
+  totalCentavos         Int
+  cupomCodigo           String?
+  cupom                 Cupom?            @relation(fields: [cupomCodigo], references: [codigo])
+  // cópia do endereço no momento da compra (se o cliente mudar depois, o pedido não muda)
+  endereco              Json
+  // { para, mensagem, semPreco } quando é para presente
+  presente              Json?
+  criadoEm              DateTime          @default(now())
+  itens                 ItemPedido[]
+  historico             HistoricoStatus[]
+
+  @@index([usuarioId])
+  @@index([status])
+}
+
+model ItemPedido {
+  id                    Int     @id @default(autoincrement())
+  pedidoId              Int
+  pedido                Pedido  @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  produtoId             String
+  produto               Produto @relation(fields: [produtoId], references: [id])
+  // cópias do nome e do preço no momento da compra
+  nome                  String
+  precoUnitarioCentavos Int
+  quantidade            Int
+  tamanho               Int? // aro do anel (12 a 24)
+  gravacaoTexto         String?
+  gravacaoFonte         String?
+  precoGravacaoCentavos Int     @default(0)
+}
+
+model HistoricoStatus {
+  id       Int          @id @default(autoincrement())
+  pedidoId Int
+  pedido   Pedido       @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  status   StatusPedido
+  quando   DateTime     @default(now())
+}
+
+model Favorito {
+  usuarioId String
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  produtoId String
+  produto   Produto  @relation(fields: [produtoId], references: [id], onDelete: Cascade)
+  criadoEm  DateTime @default(now())
+
+  @@id([usuarioId, produtoId])
+}
