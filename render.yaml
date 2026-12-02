@@ -1,5 +1,6 @@
 # Configuração de publicação da API no Render (Blueprint).
-# No Render: New > Blueprint > escolha este repositório. Passo a passo em api/PUBLICAR.md.
+# No Render: New > Blueprint > escolha este repositório > Apply. Passo a passo em api/PUBLICAR.md.
+# Cria a API e o banco PostgreSQL juntos, sem precisar copiar nenhum endereço.
 services:
   - type: web
     name: eclat-api
@@ -18,9 +19,11 @@ services:
         - js/catalogo.js
         - render.yaml
     envVars:
-      # endereço do banco no Neon: o Render pede para você colar na hora de criar
+      # o Render cria o banco (abaixo) e passa o endereço para a API sozinho
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: eclat-banco
+          property: connectionString
       # segredo do login (JWT) gerado pelo próprio Render
       - key: JWT_SEGREDO
         generateValue: true
@@ -28,3 +31,12 @@ services:
         value: https://biabruna19.github.io
       - key: NODE_ENV
         value: production
+
+databases:
+  - name: eclat-banco
+    plan: free
+    region: virginia
+    databaseName: eclat
+    user: eclat
+    # só a API (pela rede interna do Render) acessa o banco; nada de fora
+    ipAllowList: []
