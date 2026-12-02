@@ -8,12 +8,14 @@
  * passam a chamar a API.
  *
  * Como ligar:
- *   - abra qualquer página com ?api=http://localhost:3333  (fica salvo no navegador)
- *   - para voltar ao modo demonstração: ?api=off
- *   - ou defina API_PADRAO abaixo quando a API estiver publicada
+ *   - no GitHub Pages a loja usa a API publicada no Render (API_PUBLICADA, abaixo)
+ *   - no computador, abra qualquer página com ?api=http://localhost:3333 (fica salvo no navegador)
+ *   - para usar o modo demonstração: ?api=off (também fica salvo; ?api=padrao desfaz)
  */
 (function () {
-    const API_PADRAO = '';
+    const API_PUBLICADA = 'https://eclat-api-zlqb.onrender.com';
+    // só o site publicado usa a API publicada; no computador o padrão é o modo demonstração
+    const API_PADRAO = location.hostname.endsWith('github.io') ? API_PUBLICADA : '';
     const CHAVE_URL = 'eclat_api_url';
     const CHAVE_TOKEN = 'eclat_token';
     // caches que vêm da API (os mesmos nomes que o modo demonstração usa)
@@ -21,8 +23,9 @@
 
     // ---------- Configuração ----------
     const param = new URLSearchParams(location.search).get('api');
-    if (param === 'off') {
-        localStorage.removeItem(CHAVE_URL);
+    if (param === 'off' || param === 'padrao') {
+        // "off" fica salvo, para o site publicado não voltar sozinho para a API
+        if (param === 'off') localStorage.setItem(CHAVE_URL, 'off'); else localStorage.removeItem(CHAVE_URL);
         localStorage.removeItem(CHAVE_TOKEN);
         CACHES.forEach(k => localStorage.removeItem(k));
     } else if (param) {
@@ -34,7 +37,8 @@
         }
         localStorage.setItem(CHAVE_URL, nova);
     }
-    const url = localStorage.getItem(CHAVE_URL) || API_PADRAO;
+    const salvo = localStorage.getItem(CHAVE_URL);
+    const url = salvo === 'off' ? '' : (salvo || API_PADRAO);
     let ativa = !!url;
 
     // ---------- Requisições ----------
