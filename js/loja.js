@@ -23,6 +23,15 @@
         try { const v = localStorage.getItem(chave); return v ? JSON.parse(v) : padrao; } catch (e) { return padrao; }
     };
     const gravar = (chave, valor) => localStorage.setItem(chave, JSON.stringify(valor));
+    // Modo API (js/api.js): quando ligado, os dados vêm do servidor
+    const API = window.EclatApi || { ativa: false, pronto: Promise.resolve() };
+    const modoApi = () => API.ativa;
+    // As páginas só desenham depois que os dados da API chegam.
+    // No modo demonstração roda na hora, como antes.
+    const fila = [];
+    let carregado = !API.ativa;
+    function quandoPronto(fn) { if (carregado) fn(); else fila.push(fn); }
+    API.pronto.then(() => { carregado = true; fila.splice(0).forEach(fn => fn()); });
     const ouvintes = [];
     const avisar = (o) => ouvintes.forEach(fn => fn(o));
     // outra aba mudou a sacola, os favoritos ou o estoque: atualiza esta também
@@ -79,6 +88,8 @@
         return n > 1 ? `ou ${n}x de ${real(v / n)} sem juros` : 'à vista';
     };
     const DESCONTO_PIX = 0.05;
+    // arredonda para centavos (0,5 centavo sobe), como a API
+    const centavos = (v) => Math.round((v + Number.EPSILON) * 100) / 100;
     const escapar = (t) => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const dataHora = (ms) => new Date(ms).toLocaleString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
     const dataCurta = (ms) => new Date(ms).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
@@ -89,7 +100,41 @@
         const salvos = ler(CHAVES.produtos, null);
         return Array.isArray(salvos) ? salvos : window.CATALOGO.produtos;
     }
-    function salvarProdutos(lista) { gravar(CHAVES.produtos, lista); avisar(CHAVES.produtos); }
+    function salvarProdutos(lista) {
+        const antes = produtos();
+        gravar(CHAVES.produtos, lista); avisar(CHAVES.produtos);
+        if (modoApi()) sincronizarProdutos(antes, lista);
+    }
+    // Painel no modo API: compara a lista antiga com a nova e envia só o que mudou
+    async function sincronizarProdutos(antes, depois) {
+        const porId = new Map(antes.map(p => [p.id, p]));
+        const novos = new Set(depois.map(p => p.id));
+        try {
+            for (const p of depois) {
+                const a = porId.get(p.id);
+                const img = /^data:/.test(p.img) ? (a ? a.img : CAT[p.categoria][p.linha].img) : p.img;
+                if (/^data:/.test(p.img)) aviso('No modo API a foto enviada não é salva: o produto usa a imagem da coleção.', { icone: 'fechar', duracao: 6000 });
+                if (!a) {
+                    await API.req('POST', '/admin/produtos', { id: p.id, nome: p.nome, descricao: p.descricao, precoCentavos: API.centavos(p.preco), img, categoria: p.categoria, linha: p.linha, estoque: p.estoque });
+                    continue;
+                }
+                const mudou = {};
+                if (a.nome !== p.nome) mudou.nome = p.nome;
+                if (a.descricao !== p.descricao) mudou.descricao = p.descricao;
+                if (a.preco !== p.preco) mudou.precoCentavos = API.centavos(p.preco);
+                if (a.linha !== p.linha) mudou.linha = p.linha;
+                if (a.img !== img) mudou.img = img;
+                if (Object.keys(mudou).length) await API.req('PATCH', `/admin/produtos/${encodeURIComponent(p.id)}`, mudou);
+                if (a.estoque !== p.estoque) await API.req('PATCH', `/admin/produtos/${encodeURIComponent(p.id)}/estoque`, { estoque: p.estoque });
+            }
+            for (const a of antes) if (!novos.has(a.id)) await API.req('DELETE', `/admin/produtos/${encodeURIComponent(a.id)}`);
+        } catch (e) {
+            aviso(`Não deu para salvar no servidor: ${e.message}`, { icone: 'fechar', duracao: 7000 });
+            // volta a lista ao que está no servidor
+            const doServidor = await API.req('GET', '/produtos?porPagina=60&pagina=1').catch(() => null);
+            if (doServidor) location.reload();
+        }
+    }
     const produto = (id) => produtos().find(p => p.id === id) || null;
     const colecao = (p) => (CAT[p.categoria] && CAT[p.categoria][p.linha]) ? CAT[p.categoria][p.linha].nome : '';
     const img = (caminho) => /^(data:|https?:)/.test(caminho) ? caminho : RAIZ + caminho;
@@ -222,6 +267,10 @@
         const agora = !lista.includes(id);
         gravar(CHAVES.favoritos, agora ? [...lista, id] : lista.filter(x => x !== id));
         avisar(CHAVES.favoritos);
+        if (modoApi() && usuarioAtual()) {
+            API.req(agora ? 'PUT' : 'DELETE', `/conta/favoritos/${encodeURIComponent(id)}`)
+                .catch(e => aviso(`Não deu para salvar o favorito: ${e.message}`, { icone: 'fechar' }));
+        }
         return agora;
     }
 
@@ -237,14 +286,37 @@
     };
     function usuarios() {
         let lista = ler(CHAVES.usuarios, null);
+        if (modoApi()) return lista || [];
         if (!lista) { lista = [CLIENTE_DEMO]; gravar(CHAVES.usuarios, lista); }
         return lista;
     }
     const sessao = () => ler(CHAVES.sessao, null);
     const usuarioAtual = () => { const s = sessao(); return s && !s.admin ? usuarios().find(u => u.email === s.email) || null : null; };
     const ehAdmin = () => !!(sessao() && sessao().admin);
+    // No modo API, entrar e cadastrar devolvem uma Promise com o mesmo formato de resposta
+    async function entrarNaApi(email, senha) {
+        try {
+            const r = await API.req('POST', '/auth/entrar', { email, senha });
+            API.guardarSessao(r);
+            avisar(CHAVES.sessao);
+            return { ok: true, admin: r.usuario.papel === 'ADMIN' };
+        } catch (e) {
+            return { ok: false, campo: e.status === 0 ? 'email' : 'senha', msg: e.message };
+        }
+    }
+    async function cadastrarNaApi(dados) {
+        try {
+            const r = await API.req('POST', '/auth/cadastro', { nome: dados.nome.trim(), email: dados.email.trim(), senha: dados.senha, ...(dados.telefone ? { telefone: dados.telefone } : {}) });
+            API.guardarSessao(r);
+            avisar(CHAVES.sessao);
+            return { ok: true };
+        } catch (e) {
+            return { ok: false, campo: 'email', msg: e.message };
+        }
+    }
     function entrar(email, senha) {
         email = String(email).trim().toLowerCase();
+        if (modoApi()) return entrarNaApi(email, senha);
         if (email === ADMIN.email && senha === ADMIN.senha) { gravar(CHAVES.sessao, { admin: true, email }); avisar(CHAVES.sessao); return { ok: true, admin: true }; }
         const u = usuarios().find(x => x.email === email);
         if (!u) return { ok: false, campo: 'email', msg: 'Não encontramos uma conta com esse e-mail.' };
@@ -253,6 +325,7 @@
         return { ok: true };
     }
     function cadastrar(dados) {
+        if (modoApi()) return cadastrarNaApi(dados);
         const email = dados.email.trim().toLowerCase();
         if (email === ADMIN.email || usuarios().some(u => u.email === email)) return { ok: false, campo: 'email', msg: 'Já existe uma conta com esse e-mail.' };
         const u = { nome: dados.nome.trim(), email, senha: resumo(dados.senha), telefone: dados.telefone || '', endereco: null, criado: Date.now() };
@@ -265,8 +338,21 @@
         if (!atual) return;
         gravar(CHAVES.usuarios, usuarios().map(u => u.email === atual.email ? { ...u, ...mudancas } : u));
         avisar(CHAVES.usuarios);
+        if (modoApi()) {
+            const corpo = {};
+            if (mudancas.nome) corpo.nome = mudancas.nome;
+            if (mudancas.telefone !== undefined) corpo.telefone = mudancas.telefone;
+            if (mudancas.endereco) corpo.endereco = { ...mudancas.endereco, complemento: mudancas.endereco.complemento || '' };
+            return API.req('PATCH', '/conta', corpo)
+                .then(() => ({ ok: true }))
+                .catch(e => { aviso(`Não deu para salvar seus dados: ${e.message}`, { icone: 'fechar', duracao: 6000 }); return { ok: false }; });
+        }
+        return Promise.resolve({ ok: true });
     }
-    function sair() { localStorage.removeItem(CHAVES.sessao); avisar(CHAVES.sessao); }
+    function sair() {
+        if (modoApi()) API.encerrarSessao();
+        localStorage.removeItem(CHAVES.sessao); avisar(CHAVES.sessao);
+    }
 
     // ---------- Pedidos ----------
     const STATUS = {
@@ -298,11 +384,28 @@
     }
     function pedidos() {
         let lista = ler(CHAVES.pedidos, null);
+        if (modoApi()) return lista || [];
         if (!lista) { lista = pedidosIniciais(); gravar(CHAVES.pedidos, lista); }
         return lista;
     }
     function salvarPedidos(lista) { gravar(CHAVES.pedidos, lista); avisar(CHAVES.pedidos); }
+    // No modo API devolve uma Promise: o servidor confere preço, estoque e calcula os valores
+    async function criarPedidoNaApi(dados) {
+        const r = await API.req('POST', '/pedidos', API.pedidoParaApi(dados));
+        const pedido = API.pedidoDaApi(r);
+        gravar(CHAVES.pedidos, [pedido, ...pedidos()]);
+        // estoque atualizado pelo servidor
+        const atualizados = await API.req('GET', '/produtos?porPagina=60&pagina=1').then(async (pg) => {
+            let itens = pg.itens;
+            for (let n = 2; n <= pg.paginas; n++) itens = itens.concat((await API.req('GET', `/produtos?porPagina=60&pagina=${n}`)).itens);
+            return itens.map(API.produtoDaApi);
+        }).catch(() => null);
+        if (atualizados) gravar(CHAVES.produtos, atualizados);
+        avisar(CHAVES.pedidos);
+        return pedido;
+    }
     function criarPedido(dados) {
+        if (modoApi()) return criarPedidoNaApi(dados);
         const lista = pedidos();
         const ultimo = lista.reduce((m, p) => Math.max(m, +p.numero.replace(/\D/g, '') || 0), 10450);
         const pedido = { numero: 'EC' + (ultimo + 1), criado: Date.now(), historico: [{ status: dados.status, quando: Date.now() }], ...dados };
@@ -315,9 +418,15 @@
         return pedido;
     }
     function mudarStatus(numero, status) {
+        if (modoApi()) {
+            return API.req('PATCH', `/admin/pedidos/${encodeURIComponent(numero)}/status`, { status: API.statusApi(status) })
+                .then((r) => { salvarPedidos(pedidos().map(p => p.numero === numero ? API.pedidoDaApi(r) : p)); return { ok: true }; })
+                .catch((e) => { aviso(e.message, { icone: 'fechar', duracao: 6000 }); avisar(CHAVES.pedidos); return { ok: false }; });
+        }
         salvarPedidos(pedidos().map(p => p.numero === numero ? { ...p, status, historico: [...(p.historico || []), { status, quando: Date.now() }] } : p));
     }
     function restaurarDemo() {
+        if (modoApi()) return;
         Object.values(CHAVES).forEach(k => { if (k !== CHAVES.aviso) localStorage.removeItem(k); });
         avisar('tudo');
     }
@@ -467,7 +576,7 @@
         `Frete grátis em compras acima de ${real(FRETE_GRATIS_ACIMA)}`,
         'Embalagem de presente em todas as compras',
         'Até 10x sem juros · 5% de desconto no Pix',
-        'Loja de demonstração: nenhuma compra é real',
+        API.ativa ? 'Pagamento simulado: nenhuma compra é cobrada' : 'Loja de demonstração: nenhuma compra é real',
     ];
     const capaColecao = (c, l) => produtos().find(p => p.categoria === c && p.linha === l && p.estoque > 0) || produtos().find(p => p.categoria === c && p.linha === l);
 
@@ -764,13 +873,15 @@
         favoritos, ehFavorito, alternarFavorito,
         usuarios, usuarioAtual, sessao, ehAdmin, entrar, cadastrar, atualizarUsuario, sair,
         pedidos, salvarPedidos, criarPedido, mudarStatus, restaurarDemo,
+        quandoPronto, modoApi, API, centavos,
         aviso, cartao, abrirSacola, visualizacaoRapida, MATERIAL_CURTO, aoMudar: (fn) => ouvintes.push(fn),
     };
 
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', () => quandoPronto(() => {
         montarTopo();
         montarRodape();
         montarAtendimento();
         revelar();
-    });
+        if (API.falhou) aviso('Não foi possível conectar à API. A loja está em modo demonstração nesta visita.', { icone: 'fechar', duracao: 7000 });
+    }));
 })();

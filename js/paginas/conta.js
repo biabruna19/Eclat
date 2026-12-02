@@ -1,5 +1,5 @@
 /* Minha conta: pedidos com acompanhamento e dados pessoais. */
-(function () {
+Loja.quandoPronto(function () {
     const { icone, real, escapar } = Loja;
     const $ = (id) => document.getElementById(id);
     if (!Loja.usuarioAtual()) { location.replace('entrar.html?volta=conta.html'); return; }
@@ -78,9 +78,12 @@
                 e.preventDefault();
                 if ($('nome').value.trim().length < 3) { $('nome').focus(); Loja.aviso('Digite seu nome.', { icone: 'fechar' }); return; }
                 const v = (id) => $(id).value.trim();
-                Loja.atualizarUsuario({ nome: v('nome'), telefone: v('telefone'), endereco: { cep: v('cep'), rua: v('rua'), numero: v('numero'), complemento: v('complemento'), bairro: v('bairro'), cidade: v('cidade'), uf: v('uf').toUpperCase() } });
-                Loja.aviso('Dados salvos.');
-                perfil();
+                const endereco = { cep: v('cep'), rua: v('rua'), numero: v('numero'), complemento: v('complemento'), bairro: v('bairro'), cidade: v('cidade'), uf: v('uf').toUpperCase() };
+                const temEndereco = Object.entries(endereco).some(([k, x]) => k !== 'complemento' && k !== 'uf' && x);
+                Promise.resolve(Loja.atualizarUsuario({ nome: v('nome'), telefone: v('telefone'), ...(temEndereco ? { endereco } : {}) })).then((r) => {
+                    if (!r || r.ok) Loja.aviso('Dados salvos.');
+                    perfil();
+                });
             });
         }
     }
@@ -89,4 +92,4 @@
     $('sair').addEventListener('click', () => { Loja.sair(); location.href = 'index.html'; });
     Loja.aoMudar((chave) => { if (chave === 'eclat_pedidos' && aba === 'pedidos') desenhar(); });
     desenhar();
-})();
+});

@@ -1,5 +1,5 @@
 /* Página de produto: produto.html?id=aneis-dourado-bonne */
-(function () {
+Loja.quandoPronto(function () {
     const { CAT, icone, real, escapar } = Loja;
     const id = new URLSearchParams(location.search).get('id');
     const $ = (s) => document.getElementById(s);
@@ -224,4 +224,4 @@
 
     desenhar();
     Loja.aoMudar((chave) => { if (['eclat_produtos', 'tudo'].includes(chave)) desenhar(); });
-})();
+});

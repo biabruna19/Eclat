@@ -1,5 +1,5 @@
 /* Pedidos: filtro por status, detalhes e mudança de status. */
-(function () {
+Loja.quandoPronto(function () {
     const { icone, real, escapar, STATUS } = Loja;
     const $ = (id) => document.getElementById(id);
     $('statusFiltro').innerHTML = `<option value="">Todos os status</option>` + Object.entries(STATUS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
@@ -50,12 +50,14 @@
     $('linhas').addEventListener('change', (e) => {
         const sel = e.target.closest('[data-status]');
         if (!sel) return;
-        Loja.mudarStatus(sel.dataset.status, sel.value);
-        Loja.aviso(`Pedido ${sel.dataset.status}: ${STATUS[sel.value]}.`);
+        const numero = sel.dataset.status, status = sel.value;
+        Promise.resolve(Loja.mudarStatus(numero, status)).then((r) => {
+            if (!r || r.ok) Loja.aviso(`Pedido ${numero}: ${STATUS[status]}.`);
+        });
     });
     $('linhas').addEventListener('click', (e) => { const b = e.target.closest('[data-ver]'); if (b) detalhe(b.dataset.ver); });
     ['buscaPedido', 'statusFiltro'].forEach(id => $(id).addEventListener('input', desenhar));
     Loja.aoMudar(() => { if (!document.querySelector('[data-status]:focus')) desenhar(); });
     desenhar();
     if (location.hash) detalhe(decodeURIComponent(location.hash.slice(1)));
-})();
+});

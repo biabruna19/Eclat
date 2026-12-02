@@ -1,5 +1,5 @@
 /* Página inicial: abertura, categorias, capítulos das coleções, novidades e conjunto. */
-(function () {
+Loja.quandoPronto(function () {
     const { CAT, ORDEM, icone, real, escapar } = Loja;
     const $ = (id) => document.getElementById(id);
     const P = (id) => Loja.produto(id);
@@ -107,4 +107,4 @@
         $('emailCarta').value = '';
         Loja.aviso('Inscrição feita. Seu cupom é BEMVINDA15.', { icone: 'presente' });
     });
-})();
+});

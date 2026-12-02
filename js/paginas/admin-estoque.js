@@ -3,7 +3,7 @@
  * Substitui estoque_aneis.php, estoque_colares.php etc., que dependiam de
  * tabelas do MySQL que não estavam no repositório.
  */
-(function () {
+Loja.quandoPronto(function () {
     const { icone, real, escapar, CAT } = Loja;
     const $ = (id) => document.getElementById(id);
     const cat = CAT[new URLSearchParams(location.search).get('categoria')] ? new URLSearchParams(location.search).get('categoria') : 'aneis';
@@ -120,4 +120,4 @@
 
     desenhar();
     Loja.aoMudar(desenhar);
-})();
+});

@@ -1,5 +1,5 @@
 /* Painel: resumo de vendas, últimos pedidos e estoque baixo. */
-(function () {
+Loja.quandoPronto(function () {
     const { icone, real, escapar, CAT, ORDEM } = Loja;
     function desenhar() {
         const pedidos = Loja.pedidos();
@@ -30,4 +30,4 @@
     }
     desenhar();
     Loja.aoMudar(desenhar);
-})();
+});

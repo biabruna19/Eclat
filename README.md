@@ -84,6 +84,16 @@ docker compose up --build
 
 Veja o [README da API](api/README.md) e o [guia que explica cada parte](api/GUIA.md).
 
+### Ligando o site à API
+
+Com a API rodando, abra o site com `?api=` e o endereço dela:
+
+```
+http://localhost:8000/index.html?api=http://localhost:3333
+```
+
+O endereço fica salvo no navegador. A partir daí, produtos, estoque, contas, favoritos, pedidos e o painel administrativo vêm do banco de dados. Para voltar ao modo demonstração, use `?api=off`. Se a API cair, a loja avisa e continua funcionando em modo demonstração.
+
 ## Rodando no computador
 
 ```bash
