@@ -1,5 +1,5 @@
 /* Favoritos (antes ficavam num cookie lido pelo PHP). */
-(function () {
+Loja.quandoPronto(function () {
     function desenhar() {
         const ids = Loja.favoritos();
         const grade = document.getElementById('grade');
@@ -15,4 +15,4 @@
     }
     desenhar();
     Loja.aoMudar((chave) => { if (['eclat_favoritos', 'eclat_produtos', 'tudo'].includes(chave)) desenhar(); });
-})();
+});

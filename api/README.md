@@ -37,6 +37,26 @@ npm run db:seed               # carga inicial (apaga e recria os dados)
 npm run dev                   # liga a API recarregando a cada mudança
 ```
 
+## Ligando o site à API
+
+O site (a loja na raiz do repositório) funciona sozinho em modo demonstração, e passa a usar esta API quando recebe o endereço dela:
+
+```bash
+# na raiz do repositório, em outro terminal
+python3 -m http.server 8000
+# e abra no navegador:
+# http://localhost:8000/index.html?api=http://localhost:3333
+```
+
+- O endereço fica salvo no navegador. `?api=off` volta ao modo demonstração.
+- Ao abrir cada página, o site busca na API os produtos, a conta, os favoritos e os pedidos.
+- Login, cadastro, favoritos, dados da conta, compra e todo o painel administrativo gravam no banco.
+- A sacola continua no navegador (como em muitas lojas) e só vira pedido no `POST /pedidos`, onde o servidor confere preço e estoque.
+- Se a API não responder, o site avisa e segue em modo demonstração naquela visita.
+- Quando a API estiver publicada, coloque o endereço em `API_PADRAO`, no começo do `js/api.js`, e libere o site em `ORIGENS_PERMITIDAS`.
+
+Limitação atual: no modo API, a foto enviada ao cadastrar um produto no painel não é salva (o produto usa a imagem da coleção). Upload de imagens é um próximo passo.
+
 ## Testes
 
 ```bash
@@ -48,6 +68,15 @@ São 40 testes automatizados, que usam um banco só para teste (`DATABASE_URL_TE
 - **regras de negócio:** frete, cupons, Pix, parcelas e fluxo de status;
 - **rotas da loja, da conta, dos pedidos e da administração**, chamando a API de verdade;
 - **casos difíceis:** estoque insuficiente desfaz o pedido inteiro, duas pessoas comprando a última peça ao mesmo tempo, preço enviado pelo navegador é ignorado, cliente não vê pedido de outra pessoa.
+
+Há também um teste de ponta a ponta do **site ligado à API** (30 verificações no navegador, conferindo cada ação direto no banco):
+
+```bash
+npx playwright install chromium   # só na primeira vez
+npm run build && npm run test:site
+```
+
+Ele usa o banco do `.env` e **recria os dados** antes de começar. Precisa do `psql` instalado (vem com o PostgreSQL).
 
 No GitHub, cada mudança na API roda os testes com PostgreSQL, monta a imagem Docker e confere se ela sobe (`.github/workflows/api.yml`).
 

@@ -189,13 +189,34 @@ Para não confirmar que aquele número de pedido existe.
 - **O pagamento é simulado:** cartão é aprovado na hora, e Pix e boleto ficam aguardando até a administração aprovar. Numa loja real entraria um gateway (Mercado Pago, Stripe) com _webhook_.
 - **O limite de tentativas de login fica na memória:** funciona com um servidor. Com vários servidores, o certo é usar Redis.
 - **O `npm audit` aponta um alerta** na biblioteca `effect`, usada só pela linha de comando do Prisma (para as migrations), não pelo código que atende as requisições. A correção sugerida rebaixa o Prisma para a versão 6, então vale acompanhar as próximas versões.
-- **O site ainda usa o modo demonstração.** O próximo passo é ligar o site à API (veja abaixo).
+- **O site usa a API só quando recebe o endereço dela** (`?api=`). Enquanto a API não estiver publicada, o site no GitHub Pages segue em modo demonstração.
 
 ---
 
-## 8. Próximos passos sugeridos (bons para praticar sozinha)
+## 8. Como o site conversa com a API
 
-1. **Ligar o site à API:** trocar as funções do `js/loja.js` (`produtos()`, `entrar()`, `criarPedido()`...) por chamadas `fetch` à API, mantendo o modo demonstração quando a API estiver fora do ar.
+A ponte fica em `js/api.js`, carregado em todas as páginas antes do `js/loja.js`.
+
+**O problema:** as páginas foram feitas para ler os dados na hora (`Loja.produtos()`, `Loja.pedidos()`), mas uma API demora para responder.
+
+**A solução:**
+
+1. Ao abrir a página, o `api.js` busca na API tudo o que a página pode precisar (produtos e, com login, a conta, os favoritos e os pedidos).
+2. Ele guarda esses dados no `localStorage`, **no mesmo formato** que o modo demonstração já usava. Por isso as páginas quase não mudaram.
+3. Cada página começa com `Loja.quandoPronto(...)` em vez de rodar direto. No modo demonstração isso roda na hora; no modo API, espera os dados chegarem.
+4. As ações que gravam (`entrar`, `cadastrar`, `criarPedido`, `mudarStatus`, `alternarFavorito`, `atualizarUsuario`, `salvarProdutos`) chamam a API quando ela está ligada. Algumas passaram a devolver uma **Promise**, então as páginas usam `Promise.resolve(...)`, que funciona com ou sem a API.
+5. O token JWT fica no `localStorage` (`eclat_token`) e vai no cabeçalho `Authorization` de cada requisição. Se a API responder 401 (sessão vencida), o site desloga sozinho.
+6. Conversões: a API fala em centavos (`49990`) e o site em reais (`499.9`); o status é `APROVADO` na API e `aprovado` no site.
+
+**Painel de estoque:** o painel salva a lista inteira de produtos. No modo API, `sincronizarProdutos` compara a lista antiga com a nova e envia só o que mudou (`POST` para produto novo, `PATCH` para edição e estoque, `DELETE` para remoção).
+
+**Um detalhe que o teste pegou:** o checkout mostrava R$ 443,13 e o servidor cobrava R$ 443,12. O site arredondava só o total; a API arredonda cada desconto para centavos. Agora os dois usam a mesma regra (`Loja.centavos`).
+
+O teste `npm run test:site` (pasta `e2e/`) abre o site num navegador de verdade, faz login, compra, favorita e usa o painel, e confere cada ação direto no banco.
+
+## 9. Próximos passos sugeridos (bons para praticar sozinha)
+
+1. **Upload de fotos no painel:** hoje, no modo API, a foto enviada não é salva. Uma solução é guardar o arquivo num serviço de armazenamento (como o Supabase Storage) e salvar só o endereço na API.
 2. **Publicar a API** num serviço gratuito (Render, Railway ou Fly.io) com um PostgreSQL gerenciado (Neon ou Supabase).
 3. **Cupons pelo painel:** rotas `GET/POST/PATCH /admin/cupons`. É um ótimo exercício, porque segue o mesmo padrão das rotas de produto.
 4. **Avaliações de produto:** uma tabela nova, uma migration, rotas e testes. Exercita tudo do começo ao fim.

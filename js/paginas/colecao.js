@@ -4,7 +4,7 @@
  *   colecao.html?categoria=aneis&linha=dourado
  *   colecao.html?busca=perola
  */
-(function () {
+Loja.quandoPronto(function () {
     const { CAT, escapar } = Loja;
     const url = new URLSearchParams(location.search);
     const categoria = CAT[url.get('categoria')] ? url.get('categoria') : null;
@@ -100,4 +100,4 @@
 
     cabecalho();
     desenhar();
-})();
+});
