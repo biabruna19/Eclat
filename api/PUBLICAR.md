@@ -1,5 +1,7 @@
 # Publicando a API no Render (de graça, sem copiar nada)
 
+> **Já publicada:** https://eclat-api-zlqb.onrender.com. Este guia fica para quando precisar publicar de novo.
+
 O arquivo `render.yaml`, na raiz do repositório, já descreve tudo: a API (usando o `Dockerfile`) e o banco PostgreSQL. O Render cria os dois e liga um no outro sozinho.
 
 ## Passo a passo (uns 10 minutos, só cliques)
