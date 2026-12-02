@@ -37,6 +37,10 @@ npm run db:seed               # carga inicial (apaga e recria os dados)
 npm run dev                   # liga a API recarregando a cada mudança
 ```
 
+## Publicando
+
+O repositório já tem tudo para publicar de graça no **Render** (API) com banco no **Neon** (`render.yaml` na raiz). O passo a passo está em [PUBLICAR.md](PUBLICAR.md).
+
 ## Ligando o site à API
 
 O site (a loja na raiz do repositório) funciona sozinho em modo demonstração, e passa a usar esta API quando recebe o endereço dela:
@@ -53,7 +57,8 @@ python3 -m http.server 8000
 - Login, cadastro, favoritos, dados da conta, compra e todo o painel administrativo gravam no banco.
 - A sacola continua no navegador (como em muitas lojas) e só vira pedido no `POST /pedidos`, onde o servidor confere preço e estoque.
 - Se a API não responder, o site avisa e segue em modo demonstração naquela visita.
-- Quando a API estiver publicada, coloque o endereço em `API_PADRAO`, no começo do `js/api.js`, e libere o site em `ORIGENS_PERMITIDAS`.
+- Quando a API estiver publicada, coloque o endereço em `API_PADRAO`, no começo do `js/api.js`, e libere o site em `ORIGENS_PERMITIDAS` (o `render.yaml` já libera `https://biabruna19.github.io`).
+- Se a API demorar mais de 10 segundos para responder (servidor gratuito acordando), a página abre em modo demonstração e avisa.
 
 Limitação atual: no modo API, a foto enviada ao cadastrar um produto no painel não é salva (o produto usa a imagem da coleção). Upload de imagens é um próximo passo.
 

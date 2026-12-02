@@ -8,7 +8,8 @@ function obrigatoria(nome: string): string {
 }
 
 export const config = {
-  porta: Number(process.env.PORTA ?? 3333),
+  // PORT é a variável que serviços como o Render usam; PORTA é a do nosso .env
+  porta: Number(process.env.PORT ?? process.env.PORTA ?? 3333),
   bancoUrl: obrigatoria('DATABASE_URL'),
   jwtSegredo: obrigatoria('JWT_SEGREDO'),
   jwtValidade: '7d',
