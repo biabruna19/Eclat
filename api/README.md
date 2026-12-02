@@ -39,6 +39,9 @@ npm run dev                   # liga a API recarregando a cada mudança
 
 ## Publicando
 
+**No ar:** https://eclat-api-zlqb.onrender.com (documentação em [/docs](https://eclat-api-zlqb.onrender.com/docs)). A loja do GitHub Pages já usa este endereço.
+
+
 O repositório já tem tudo para publicar de graça no **Render**: o `render.yaml` (na raiz) cria a API e o banco PostgreSQL juntos, sem copiar nenhum endereço. O passo a passo está em [PUBLICAR.md](PUBLICAR.md).
 
 ## Ligando o site à API
@@ -57,7 +60,8 @@ python3 -m http.server 8000
 - Login, cadastro, favoritos, dados da conta, compra e todo o painel administrativo gravam no banco.
 - A sacola continua no navegador (como em muitas lojas) e só vira pedido no `POST /pedidos`, onde o servidor confere preço e estoque.
 - Se a API não responder, o site avisa e segue em modo demonstração naquela visita.
-- Quando a API estiver publicada, coloque o endereço em `API_PADRAO`, no começo do `js/api.js`, e libere o site em `ORIGENS_PERMITIDAS` (o `render.yaml` já libera `https://biabruna19.github.io`).
+- O endereço da API publicada fica em `API_PUBLICADA`, no começo do `js/api.js`, e só é usado no GitHub Pages. O `render.yaml` libera `https://biabruna19.github.io` no CORS.
+- `?api=off` deixa o modo demonstração salvo no navegador; `?api=padrao` volta ao normal.
 - Se a API demorar mais de 10 segundos para responder (servidor gratuito acordando), a página abre em modo demonstração e avisa.
 
 Limitação atual: no modo API, a foto enviada ao cadastrar um produto no painel não é salva (o produto usa a imagem da coleção). Upload de imagens é um próximo passo.

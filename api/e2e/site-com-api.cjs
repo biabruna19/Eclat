@@ -116,7 +116,7 @@ const env = { ...process.env, DATABASE_URL: DB, JWT_SEGREDO: 'segredo-teste-site
 
   // 9) desligar pela URL
   await p.goto(B + 'index.html?api=off'); await espera(800);
-  ok(await p.evaluate(() => !Loja.modoApi() && !localStorage.eclat_api_url), '?api=off volta ao modo demonstração');
+  ok(await p.evaluate(() => !Loja.modoApi() && localStorage.eclat_api_url === 'off'), '?api=off volta ao modo demonstração (e fica salvo)');
 
   ok(!erros.length, 'sem erros de JavaScript: ' + erros.join(' | '));
   await b.close(); site.kill();
