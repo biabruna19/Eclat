@@ -882,6 +882,8 @@
         montarRodape();
         montarAtendimento();
         revelar();
-        if (API.falhou) aviso('Não foi possível conectar à API. A loja está em modo demonstração nesta visita.', { icone: 'fechar', duracao: 7000 });
+        if (API.falhou) aviso(API.motivo === 'lenta'
+            ? 'O servidor está ligando (leva até 1 minuto depois de um tempo parado). Por enquanto a loja abriu em modo demonstração: recarregue a página em instantes.'
+            : 'Não foi possível conectar à API. A loja está em modo demonstração nesta visita.', { icone: 'fechar', duracao: 9000 });
     }));
 })();

@@ -1,0 +1,30 @@
+# Configuração de publicação da API no Render (Blueprint).
+# No Render: New > Blueprint > escolha este repositório. Passo a passo em api/PUBLICAR.md.
+services:
+  - type: web
+    name: eclat-api
+    runtime: docker
+    plan: free
+    region: virginia
+    # a imagem usa a raiz do repositório porque a carga inicial lê js/catalogo.js
+    dockerContext: .
+    dockerfilePath: ./api/Dockerfile
+    healthCheckPath: /saude
+    autoDeploy: true
+    # só publica de novo quando a API ou o catálogo mudam (não a cada ajuste no site)
+    buildFilter:
+      paths:
+        - api/**
+        - js/catalogo.js
+        - render.yaml
+    envVars:
+      # endereço do banco no Neon: o Render pede para você colar na hora de criar
+      - key: DATABASE_URL
+        sync: false
+      # segredo do login (JWT) gerado pelo próprio Render
+      - key: JWT_SEGREDO
+        generateValue: true
+      - key: ORIGENS_PERMITIDAS
+        value: https://biabruna19.github.io
+      - key: NODE_ENV
+        value: production
